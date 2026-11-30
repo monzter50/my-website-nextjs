@@ -20,7 +20,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, lang } = await params;
-  const post = await getFileBySlug(`_posts/${lang}`, slug);
+  const post = await getFileBySlug(lang, slug);
   if (post.notFound) {
     return {
       title: "Post Not Found | Monster Codes"
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export async function generateStaticParams() {
   const allPosts = await Promise.all(
     i18n.locales.map(async (locale) => {
-      const files = await getFiles(`_posts/${locale}`);
+      const files = await getFiles(locale);
       return files.map((file: string) => ({
         slug: file.replace(/\.mdx$/, ""),
         lang: locale
@@ -57,7 +57,7 @@ export async function generateStaticParams() {
 
 export default async function Post({ params }: Props) {
   const { slug, lang } = await params;
-  const post = await getFileBySlug(`_posts/${lang}`, slug);
+  const post = await getFileBySlug(lang, slug);
 
   if (post.notFound) {
     notFound();
