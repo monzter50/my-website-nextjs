@@ -24,6 +24,15 @@
             "danger": "Danger"
         }
     },
+    "notes": {
+        "title": "Notes & reflections",
+        "description": "Notes on what I'm studying and reflections on what I learn along the way.",
+        "empty": "No notes in the log yet. Check back soon.",
+        "back": "Back to notes",
+        "topic": "Study topic",
+        "tags": "Tags",
+        "draft": "Draft"
+    },
     "projects": {
         "title": "Last projects",
         "more": "See all projects"
@@ -44,6 +53,7 @@
         "skills": "Skills",
         "experiences": "Experiences",
         "blog": "Blog",
+        "notes": "Notes",
         "project": "Projects",
         "menu": "Open main menu",
         "close": "Close menu",

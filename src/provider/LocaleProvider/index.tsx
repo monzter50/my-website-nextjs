@@ -45,6 +45,15 @@ export interface Dictionary {
       danger?: string
     }
   }
+  notes?: {
+    title?: string
+    description?: string
+    empty?: string
+    back?: string
+    topic?: string
+    tags?: string
+    draft?: string
+  }
   projects?: {
     title?: string
     more?: string
