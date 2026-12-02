@@ -33,9 +33,6 @@ export interface Dictionary {
     more?: string
     empty?: string
     minRead?: string
-    back?: string
-    previous?: string
-    next?: string
     copy?: string
     copied?: string
     callout?: {

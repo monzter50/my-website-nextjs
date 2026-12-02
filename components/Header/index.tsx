@@ -1,20 +1,15 @@
 "use client";
-import { ArrowRight, Codepen, FileText, Github, Linkedin, Rocket } from "lucide-react";
+import { ArrowRight, FileText, Rocket } from "lucide-react";
 import Link from "next/link";
 import React, { useContext } from "react";
 
 import { Astronaut, Starfield } from "@components/Space";
 import Wrapper from "@components/Surfaces/Wrapper";
 import { Button } from "@components/ui/button";
+import { SOCIALS } from "@lib/socials";
 import { LocaleContext, Dictionary } from "@root/src/provider/LocaleProvider";
 
 const CV_URL = "https://s3.amazonaws.com/monstercodes.dev/assets/CV+Jose+Antonio.pdf";
-
-const SOCIALS = [
-  { label: "GitHub", href: "https://github.com/monzter50", Icon: Github },
-  { label: "CodePen", href: "https://codepen.io/monstercodes", Icon: Codepen },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/jose-gonzalez-b32228138/", Icon: Linkedin }
-];
 
 export default function Header() {
   const localeContext = useContext(LocaleContext);
