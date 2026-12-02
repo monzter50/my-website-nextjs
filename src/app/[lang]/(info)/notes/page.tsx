@@ -20,7 +20,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${dictionary.notes.title} | Monster Codes`,
-    description: dictionary.notes.description
+    description: dictionary.notes.description,
+    // Notes are personal and unlinked from the site: reachable by URL only, never indexed.
+    robots: { index: false,
+      follow: false }
   };
 }
 

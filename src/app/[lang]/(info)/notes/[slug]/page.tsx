@@ -29,8 +29,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${meta.title} | Monster Codes`,
     description: meta.excerpt ?? "",
-    // Drafts only exist in dev, but never let one be indexed.
-    robots: meta.published ? undefined : { index: false },
+    // Notes are personal and unlinked from the site: reachable by URL only, never indexed.
+    robots: { index: false,
+      follow: false },
     openGraph: {
       title: meta.title,
       description: meta.excerpt ?? "",
