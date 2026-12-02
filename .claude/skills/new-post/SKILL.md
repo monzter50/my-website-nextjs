@@ -24,7 +24,10 @@ slug** and must be identical across locales for a translated post.
 ---
 title: "React + Principios Solid"
 excerpt: "One or two sentences shown on cards and used as meta description."
-coverImage: ""
+category: "React"                   # kicker above the title; defaults to "Artículo"/"Article"
+tags: ["React", "SOLID"]            # topic pills at the end of the post
+coverImage: ""                      # optional lead image: /public path or allowed remote URL
+coverCredit: ""                     # optional "Credit: …" line under the cover image
 date: "2023-12-04T14:05:07.322Z"   # ISO 8601; drives sort + display
 published: true                     # false = draft, hidden from lists
 author:
@@ -39,8 +42,13 @@ locale: "es-MX"                     # must match the folder
 - `published` **and** `locale` are both required for the post to be listed
   (pages filter on `post.published && post.locale === locale`).
 - `excerpt` doubles as `description` for SEO unless you also set `description`.
-- `author.name` is expected: cards and the post header show it with an avatar
-  (`author.picture` optional).
+- `author.name` is expected: cards, the post byline and the author box show it
+  with an avatar (`author.picture` optional). The author box's role and bio come
+  from the dictionary (`introduction.subtitle`, `aboutme.description`) and the
+  social links from `lib/socials.ts`.
+- The post page has an editorial layout: kicker line (category · date · reading
+  time), headline, excerpt as the deck, byline, optional cover, body, then tags,
+  author box and "More from this author" (up to 4 other published posts).
 
 ### 3. Body
 - Start with `##` headings; the page renders the `title` as the `<h1>`.

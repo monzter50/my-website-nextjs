@@ -1,12 +1,17 @@
-import { ArrowLeft, ArrowRight, CalendarIcon, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import renderMDX from "@components/MDX/custom-mdx";
-import PageLayout from "@components/Surfaces/PageLayout";
+import Breadcrumb from "@components/Navigation/Breadcrumb";
+import { Wrapper } from "@components/Surfaces";
 import { Avatar, AvatarFallback, AvatarImage } from "@components/ui/avatar";
+import { Badge } from "@components/ui/badge";
 import { getFileBySlug, getFiles, getPublishedPosts } from "@lib/mdx";
+import { SOCIALS } from "@lib/socials";
+import { IPostProps } from "@lib/types/posts.types";
 import { formatDate } from "@lib/utils";
 import { getDictionary } from "@root/get-dictionary";
 import { i18n, Locale } from "@root/i18n-config";
@@ -17,6 +22,11 @@ interface Props {
     lang: Locale
   }>
 }
+
+/** How many other posts to list under "More from this author". */
+const MORE_POSTS = 4;
+
+const minutes = (post: IPostProps) => Math.max(1, Math.round(post.readingTime?.minutes ?? 0));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, lang } = await params;
@@ -36,7 +46,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: meta.excerpt ?? "",
       type: "article",
       authors: [ meta.author?.name ?? "Monster Codes" ],
-      publishedTime: meta.date ?? ""
+      publishedTime: meta.date ?? "",
+      tags: Array.isArray(meta.tags) ? meta.tags : undefined,
+      images: meta.coverImage ? [ meta.coverImage ] : undefined
     }
   };
 }
@@ -70,10 +82,11 @@ export default async function Post({ params }: Props) {
     copied: t.copied,
     callout: t.callout });
 
-  // Posts are sorted newest first: "previous" is the older one.
-  const index = posts.findIndex((item) => item.slug === slug);
-  const older = index >= 0 ? posts[index + 1] : undefined;
-  const newer = index > 0 ? posts[index - 1] : undefined;
+  const kicker = meta.category ?? t.article;
+  const tags = Array.isArray(meta.tags) ? meta.tags : [];
+  const author = meta.author;
+  const role = dictionary.introduction.subtitle.trim();
+  const morePosts = posts.filter((item) => item.slug !== slug).slice(0, MORE_POSTS);
 
   const breadcrumbItems = [
     { label: dictionary.nav?.blog ?? "Blog",
@@ -82,82 +95,165 @@ export default async function Post({ params }: Props) {
       href: `/${lang}/posts/${slug}` }
   ];
 
-  const header = (
-    <div className="mt-4 max-w-3xl">
-      {meta.excerpt && (
-        <p className="mb-5 mt-0 font-roboto text-lg leading-relaxed text-muted-foreground">{meta.excerpt}</p>
-      )}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-        {meta.author?.name && (
-          <span className="flex items-center gap-2">
-            <Avatar className="h-7 w-7">
-              {meta.author.picture && <AvatarImage src={meta.author.picture} alt="" />}
-              <AvatarFallback className="text-xs">{meta.author.name[0]}</AvatarFallback>
-            </Avatar>
-            <span className="font-medium text-foreground">{meta.author.name}</span>
-          </span>
-        )}
-        {meta.date && (
-          <span className="flex items-center gap-1.5">
-            <CalendarIcon aria-hidden="true" className="h-4 w-4" />
-            <time dateTime={meta.date}>{formatDate(meta.date, lang)}</time>
-          </span>
-        )}
-        {meta.readingTime && (
-          <span className="flex items-center gap-1.5">
-            <Clock aria-hidden="true" className="h-4 w-4" />
-            {Math.max(1, Math.round(meta.readingTime.minutes))} {t.minRead}
-          </span>
-        )}
-      </div>
-    </div>
+  const avatar = (size: string, text: string) => author?.name && (
+    <Avatar className={size}>
+      {author.picture && <AvatarImage src={author.picture} alt="" />}
+      <AvatarFallback className={text}>{author.name[0]}</AvatarFallback>
+    </Avatar>
   );
 
   return (
-    <PageLayout
-      title={meta.title ?? ""}
-      breadcrumbItems={breadcrumbItems}
-      meta={header}
-    >
-      <article className="mx-auto max-w-3xl">
-        {body}
-      </article>
+    <div className="min-h-screen bg-background pb-20 pt-28">
+      <Wrapper>
+        {/* Header: kicker line, headline, deck and byline, InfoWorld-style. */}
+        <header className="mx-auto max-w-3xl">
+          <Breadcrumb items={breadcrumbItems} />
 
-      <nav aria-label={dictionary.nav?.blog ?? "Blog"} className="mx-auto mt-16 max-w-3xl border-t border-border pt-8">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {older
-            ? (
-              <Link
-                href={`/${lang}/posts/${older.slug}`}
-                className="group rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span className="flex items-center gap-1 text-xs uppercase tracking-wide text-muted-foreground">
-                  <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" /> {t.previous}
-                </span>
-                <span className="mt-1 block font-semibold text-foreground group-hover:text-primary">{older.title}</span>
-              </Link>
-            )
-            : <span className="hidden sm:block" />}
-          {newer && (
-            <Link
-              href={`/${lang}/posts/${newer.slug}`}
-              className="group rounded-lg border border-border bg-card p-4 text-right transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span className="flex items-center justify-end gap-1 text-xs uppercase tracking-wide text-muted-foreground">
-                {t.next} <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </span>
-              <span className="mt-1 block font-semibold text-foreground group-hover:text-primary">{newer.title}</span>
-            </Link>
+          <p className="mb-0 mt-8 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+            <span className="font-semibold uppercase tracking-wider text-primary">{kicker}</span>
+            {meta.date && (
+              <>
+                <span aria-hidden="true">·</span>
+                <time dateTime={meta.date}>{formatDate(meta.date, lang, { year: "numeric",
+                  month: "short",
+                  day: "numeric" })}</time>
+              </>
+            )}
+            {meta.readingTime && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{minutes(meta)} {t.minRead}</span>
+              </>
+            )}
+          </p>
+
+          <h1 className="mb-0 mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-5xl sm:leading-[1.1]">
+            {meta.title}
+          </h1>
+
+          {meta.excerpt && (
+            <p className="mb-0 mt-5 font-roboto text-lg leading-normal text-muted-foreground sm:text-xl">{meta.excerpt}</p>
           )}
-        </div>
-        <Link
-          href={`/${lang}/posts`}
-          className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-          {t.back}
-        </Link>
-      </nav>
-    </PageLayout>
+
+          {author?.name && (
+            <div className="mt-8 flex items-center gap-3 border-y border-border py-4">
+              {avatar("h-11 w-11", "text-base")}
+              <div className="text-sm leading-snug">
+                <p className="m-0 text-foreground">
+                  <span className="text-muted-foreground">{t.by} </span>
+                  <span className="font-semibold">{author.name}</span>
+                </p>
+                <p className="m-0 text-muted-foreground">{role}</p>
+              </div>
+            </div>
+          )}
+        </header>
+
+        {meta.coverImage && (
+          <figure className="mx-auto mb-0 mt-10 max-w-4xl">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border bg-muted">
+              <Image
+                src={meta.coverImage}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1024px) 896px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            {meta.coverCredit && (
+              <figcaption className="mt-2 text-xs text-muted-foreground">
+                {t.credit}: {meta.coverCredit}
+              </figcaption>
+            )}
+          </figure>
+        )}
+
+        <article className="mx-auto mt-10 max-w-3xl">
+          {body}
+        </article>
+
+        <footer className="mx-auto mt-14 max-w-3xl space-y-12">
+          {tags.length > 0 && (
+            <section aria-labelledby="post-topics">
+              <h2 id="post-topics" className="mb-3 mt-0 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t.topics}</h2>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                {tags.map((tag) => (
+                  <li key={tag}><Badge variant="outline" className="px-3 py-1 text-sm font-medium">{tag}</Badge></li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {author?.name && (
+            <section aria-labelledby="post-author" className="flex flex-col gap-5 rounded-xl border border-border bg-card p-6 sm:flex-row">
+              {avatar("h-20 w-20 shrink-0", "text-2xl")}
+              <div>
+                <h2 id="post-author" className="sr-only">{t.aboutAuthor}</h2>
+                <p className="m-0 text-sm text-muted-foreground">
+                  {t.by} <span className="text-lg font-semibold text-foreground">{author.name}</span>
+                </p>
+                <p className="m-0 text-sm text-muted-foreground">{role}</p>
+                <ul className="m-0 mt-3 flex list-none gap-1 p-0">
+                  {SOCIALS.map(({ label, href, Icon }) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={label}
+                        title={label}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <Icon aria-hidden="true" className="h-4 w-4" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mb-0 mt-3 font-roboto text-sm leading-relaxed text-muted-foreground">{dictionary.aboutme.description}</p>
+              </div>
+            </section>
+          )}
+
+          {morePosts.length > 0 && (
+            <section aria-labelledby="post-more">
+              <h2 id="post-more" className="mb-2 mt-0 text-xl font-bold">{t.moreFromAuthor}</h2>
+              <ul className="m-0 list-none divide-y divide-border p-0">
+                {morePosts.map((item) => (
+                  <li key={item.slug} className="py-4">
+                    <p className="m-0 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+                      <span className="font-semibold uppercase tracking-wider text-primary">{item.category ?? t.article}</span>
+                      <span aria-hidden="true">·</span>
+                      <time dateTime={item.date}>{formatDate(item.date, lang, { year: "numeric",
+                        month: "short",
+                        day: "numeric" })}</time>
+                      {item.readingTime && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{minutes(item)} {t.minRead}</span>
+                        </>
+                      )}
+                    </p>
+                    <Link
+                      href={`/${lang}/posts/${item.slug}`}
+                      className="mt-1 inline-block rounded-sm text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={`/${lang}/posts`}
+                className="mt-2 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {t.allPosts}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </section>
+          )}
+        </footer>
+      </Wrapper>
+    </div>
   );
 }
