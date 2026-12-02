@@ -35,7 +35,14 @@ export default function Navbar({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [ isOpen ]);
 
-  const links = SECTIONS.map(({ id, key }) => ({ href: `/${locale}#${id}`, label: t?.nav?.[key] }));
+  const sectionLinks = SECTIONS.map(({ id, key }) => ({ href: `/${locale}#${id}`, label: t?.nav?.[key] }));
+  // Notes is its own page, not a home-page section: insert it after the blog anchor.
+  const blogIndex = sectionLinks.findIndex(({ href }) => href.endsWith("#blog"));
+  const links = [
+    ...sectionLinks.slice(0, blogIndex + 1),
+    { href: `/${locale}/notes`, label: t?.nav?.notes },
+    ...sectionLinks.slice(blogIndex + 1)
+  ];
 
   return (
     <>

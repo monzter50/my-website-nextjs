@@ -16,6 +16,7 @@ export interface Dictionary {
     skills?: string
     experiences?: string
     blog?: string
+    notes?: string
     project?: string
     menu?: string
     close?: string
@@ -44,6 +45,15 @@ export interface Dictionary {
       warning?: string
       danger?: string
     }
+  }
+  notes?: {
+    title?: string
+    description?: string
+    empty?: string
+    back?: string
+    topic?: string
+    tags?: string
+    draft?: string
   }
   projects?: {
     title?: string

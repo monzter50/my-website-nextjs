@@ -24,6 +24,15 @@
             "danger": "Peligro"
         }
     },
+    "notes": {
+        "title": "Notas y reflexiones",
+        "description": "Apuntes de lo que estoy estudiando y reflexiones sobre lo que aprendo en el camino.",
+        "empty": "Aún no hay notas en la bitácora. Vuelve pronto.",
+        "back": "Volver a las notas",
+        "topic": "Tema de estudio",
+        "tags": "Etiquetas",
+        "draft": "Borrador"
+    },
     "projects": {
         "title": "Ultimos proyectos",
         "more": "Ver todos los proyectos"
@@ -44,6 +53,7 @@
         "skills": "Habilidades",
         "experiences": "Experiencia",
         "blog": "Blog",
+        "notes": "Notas",
         "project": "Proyectos",
         "menu": "Abrir menú principal",
         "close": "Cerrar menú",
