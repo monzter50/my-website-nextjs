@@ -29,8 +29,9 @@ const headingStyles: Record<HeadingTag, string> = {
 function createHeading(as: HeadingTag) {
   function MDXHeading({ id, children, className, ...props }: ComponentPropsWithoutRef<"h2">) {
     const Tag = as;
+    // leading-tight goes after headingStyles: tailwind-merge drops a line-height that precedes a font-size class.
     return (
-      <Tag id={id} className={cn("group scroll-mt-28 font-bold leading-tight tracking-tight", headingStyles[as], className)} {...props}>
+      <Tag id={id} className={cn("group scroll-mt-28 font-bold tracking-tight", headingStyles[as], "leading-tight", className)} {...props}>
         {id
           ? (
             <a href={`#${id}`} className="rounded-sm no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -126,7 +127,7 @@ export function createMDXComponents(labels: MDXLabels): MDXComponentMap {
     h5: createHeading("h5"),
     h6: createHeading("h6"),
     p: ({ className, ...props }) => (
-      <p className={cn("my-5 font-roboto text-[1.0625rem] leading-8 text-foreground/90", className)} {...props} />
+      <p className={cn("my-5 font-roboto text-[1.0625rem] leading-[1.7] text-foreground/90", className)} {...props} />
     ),
     a: MDXLink,
     strong: ({ className, ...props }) => <strong className={cn("font-semibold text-foreground", className)} {...props} />,
@@ -144,7 +145,7 @@ export function createMDXComponents(labels: MDXLabels): MDXComponentMap {
       <ol className={cn("my-5 list-decimal space-y-2 pl-6 font-roboto marker:font-semibold marker:text-primary", className)} {...props} />
     ),
     li: ({ className, ...props }) => (
-      <li className={cn("pl-1 text-[1.0625rem] leading-8 text-foreground/90 [&>ol]:my-2 [&>ul]:my-2 [&_input]:mr-2 [&_input]:accent-primary", className)} {...props} />
+      <li className={cn("pl-1 text-[1.0625rem] leading-[1.7] text-foreground/90 [&>ol]:my-2 [&>ul]:my-2 [&_input]:mr-2 [&_input]:accent-primary", className)} {...props} />
     ),
     blockquote: ({ className, ...props }) => (
       <blockquote
