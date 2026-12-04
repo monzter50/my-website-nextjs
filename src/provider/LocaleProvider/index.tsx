@@ -35,6 +35,8 @@ export interface Dictionary {
     minRead?: string
     copy?: string
     copied?: string
+    diagram?: string
+    diagramError?: string
     callout?: {
       info?: string
       tip?: string

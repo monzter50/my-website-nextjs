@@ -112,7 +112,8 @@ Localized strings reach them through `labels` (MDX has no dictionary access).
 Style post elements by mapping them there, not with global CSS. The one
 exception is Shiki token colours and line/word highlights in `globals.css`,
 which come from CSS vars that Tailwind classes can't target. `<Callout>`
-(`MDX/Callout`, CVA, `--warning` token) is the pattern for new MDX blocks.
+(`MDX/Callout`, CVA, `--warning` token) is the pattern for new MDX blocks. `MDX/Mermaid` is the
+second client piece: it lazy-loads mermaid and themes diagrams from the tokens (`cScale*` ← `chart-*`).
 `prose` classes require `@tailwindcss/typography`, which is **not** installed —
 either install it (surface the tradeoff) or style via `MDXComponents`.
 
