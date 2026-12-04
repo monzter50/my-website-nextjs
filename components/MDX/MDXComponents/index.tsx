@@ -8,12 +8,15 @@ import { cn } from "@lib/utils";
 
 import Callout, { CalloutProps, CalloutType } from "../Callout";
 import CopyButton from "../CopyButton";
+import Mermaid, { MermaidProps } from "../Mermaid";
 
 /** Localized strings the post body needs; MDX content has no access to the dictionary. */
 export interface MDXLabels {
   copy: string
   copied: string
   callout: Record<CalloutType, string>
+  diagram: string
+  diagramError: string
 }
 
 type HeadingTag = "h2" | "h3" | "h4" | "h5" | "h6";
@@ -178,6 +181,10 @@ export function createMDXComponents(labels: MDXLabels): MDXComponentMap {
     CustomImage,
     Callout: ({ type, ...props }: Omit<CalloutProps, "label">) => (
       <Callout type={type} label={labels.callout[type ?? "info"]} {...props} />
+    ),
+    // ```mermaid fences become <Mermaid> in lib/remark-mermaid.ts.
+    Mermaid: (props: Pick<MermaidProps, "chart" | "title">) => (
+      <Mermaid label={labels.diagram} errorLabel={labels.diagramError} {...props} />
     )
   };
 }

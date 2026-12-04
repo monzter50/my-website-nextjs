@@ -21,6 +21,8 @@
         "moreFromAuthor": "Más de este autor",
         "allPosts": "Ver todas las publicaciones",
         "credit": "Crédito",
+        "diagram": "Diagrama",
+        "diagramError": "No se pudo dibujar el diagrama; se muestra su código.",
         "callout": {
             "info": "Nota",
             "tip": "Consejo",

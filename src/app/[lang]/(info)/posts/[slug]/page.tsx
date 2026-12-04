@@ -80,7 +80,9 @@ export default async function Post({ params }: Props) {
   const t = dictionary.posts;
   const body = await renderMDX(content, { copy: t.copy,
     copied: t.copied,
-    callout: t.callout });
+    callout: t.callout,
+    diagram: t.diagram,
+    diagramError: t.diagramError });
 
   const kicker = meta.category ?? t.article;
   const tags = Array.isArray(meta.tags) ? meta.tags : [];

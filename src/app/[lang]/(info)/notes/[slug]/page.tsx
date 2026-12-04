@@ -67,7 +67,9 @@ export default async function Note({ params }: Props) {
   const t = dictionary.notes;
   const body = await renderMDX(content, { copy: dictionary.posts.copy,
     copied: dictionary.posts.copied,
-    callout: dictionary.posts.callout });
+    callout: dictionary.posts.callout,
+    diagram: dictionary.posts.diagram,
+    diagramError: dictionary.posts.diagramError });
 
   const breadcrumbItems = [
     { label: dictionary.nav.notes,

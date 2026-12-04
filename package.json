@@ -28,6 +28,7 @@
     "fs": "^0.0.1-security",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.476.0",
+    "mermaid": "^11.17.2",
     "negotiator": "^1.0.0",
     "next": "15.5.28",
     "next-themes": "0.4.6",
@@ -55,6 +56,7 @@
     "@testing-library/react": "12.1.5",
     "@testing-library/user-event": "^14.4.3",
     "@types/jest": "29.1.2",
+    "@types/mdast": "^4.0.4",
     "@types/mdx": "2.0.2",
     "@types/negotiator": "^0.6.3",
     "@types/node": "^18.7.16",
@@ -98,5 +100,10 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "pnpm": {
+    "overrides": {
+      "@types/d3-dispatch": "3.0.6"
+    }
   }
 }
