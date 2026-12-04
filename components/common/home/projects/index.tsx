@@ -12,7 +12,8 @@ export default function Projects({ locale }: {locale: Locale}) {
   const dictionary: Dictionary = localeContext?.state || {};
   const t = dictionary;
   return (
-    <Section id="project" title={t?.projects?.title} action={{ href: `/${locale}/projects`, label: t?.projects?.more }}>
+    <Section id="project" title={t?.projects?.title} action={{ href: `/${locale}/projects`,
+      label: t?.projects?.more }}>
       <div className="grid gap-4 md:grid-cols-2">
         <div>
           <CardProject

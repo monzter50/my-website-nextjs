@@ -7,9 +7,12 @@ import { cn } from "@lib/utils";
 import { LocaleContext, Dictionary } from "@root/src/provider/LocaleProvider";
 
 const OPTIONS = [
-  { value: "light", Icon: Sun },
-  { value: "dark", Icon: Moon },
-  { value: "system", Icon: Monitor }
+  { value: "light",
+    Icon: Sun },
+  { value: "dark",
+    Icon: Moon },
+  { value: "system",
+    Icon: Monitor }
 ] as const;
 
 export default function ThemeToggle({ className }: { className?: string }) {

@@ -13,12 +13,18 @@ import LocaleSwitcher from "../LocalSwitcher";
 import ThemeToggle from "../ThemeToggle";
 
 const SECTIONS = [
-  { id: "home", key: "home" },
-  { id: "aboutme", key: "aboutme" },
-  { id: "skills", key: "skills" },
-  { id: "experiences", key: "experiences" },
-  { id: "blog", key: "blog" },
-  { id: "project", key: "project" }
+  { id: "home",
+    key: "home" },
+  { id: "aboutme",
+    key: "aboutme" },
+  { id: "skills",
+    key: "skills" },
+  { id: "experiences",
+    key: "experiences" },
+  { id: "blog",
+    key: "blog" },
+  { id: "project",
+    key: "project" }
 ] as const;
 
 export default function Navbar({ locale }: { locale: Locale }) {
@@ -35,7 +41,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [ isOpen ]);
 
-  const links = SECTIONS.map(({ id, key }) => ({ href: `/${locale}#${id}`, label: t?.nav?.[key] }));
+  const links = SECTIONS.map(({ id, key }) => ({ href: `/${locale}#${id}`,
+    label: t?.nav?.[key] }));
 
   return (
     <>
