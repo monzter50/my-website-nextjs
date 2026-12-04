@@ -61,6 +61,10 @@ locale: "es-MX"                     # must match the folder
 - GFM works (`remark-gfm`): tables, task lists, strikethrough.
 - Callouts: `<Callout type="info|tip|warning|danger" title="Optional">…</Callout>`;
   without `title` it shows the localized type name.
+- Diagrams: a ```mermaid fence (optional caption: ```mermaid title="…") renders as a themed
+  diagram (flowchart, sequenceDiagram, mindmap, timeline, …). `lib/remark-mermaid.ts` turns it into
+  `<Mermaid>`; the source shows as a fallback until it loads or if the syntax is wrong.
+  `_notes/es-MX/diagramas.mdx` (draft) has examples.
 - next-mdx-remote 6 blocks JavaScript expressions in MDX: pass component
   props as strings (`height="400"`, not `height={400}`) and don't rely on
   `import`/`export` or `{expressions}` outside code fences.

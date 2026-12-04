@@ -19,8 +19,29 @@ function token(name: string) {
   return `hsl(${value.split(/\s+/).join(", ")})`;
 }
 
+/**
+ * Mind maps and timelines colour branches from cScale0…11; Mermaid's derived defaults turn black in dark mode.
+ * The chart tokens are light in dark mode and saturated in light mode, so primary-foreground reads on all of them.
+ */
+const SCALE = [ "chart-1", "chart-2", "chart-3", "chart-5" ];
+
+function colorScale() {
+  const vars: Record<string, string> = {};
+  for (let i = 0; i < 12; i++) {
+    vars[`cScale${i}`] = token(SCALE[i % SCALE.length]);
+    vars[`cScaleLabel${i}`] = token("primary-foreground");
+    // Otherwise Mermaid inverts the hue for timeline underlines and connectors.
+    vars[`cScaleInv${i}`] = vars[`cScale${i}`];
+  }
+  // The mind map root node.
+  vars.git0 = token("primary");
+  vars.gitBranchLabel0 = token("primary-foreground");
+  return vars;
+}
+
 function themeVariables() {
   return {
+    ...colorScale(),
     fontFamily: "inherit",
     background: token("card"),
     primaryColor: token("secondary"),
@@ -86,7 +107,8 @@ export default function Mermaid({ chart, title, label, errorLabel, className }: 
           <div
             role="img"
             aria-label={title ?? label}
-            className="flex justify-center overflow-x-auto rounded-lg border border-border bg-card p-4 [&_svg]:h-auto [&_svg]:max-w-full"
+            className="flex justify-center overflow-x-auto rounded-lg border border-border bg-card p-4 [&_svg]:h-auto [&_svg]:max-w-full [&_.lineWrapper_line]:!stroke-[hsl(var(--muted-foreground))]"
+            // The timeline axis is stroked with cScaleLabel0 (the label colour), hence the override above.
             // Mermaid output, sanitized by its own DOMPurify pass (securityLevel "strict").
             dangerouslySetInnerHTML={{ __html: svg }}
           />
