@@ -99,12 +99,19 @@
             "mobile": "Mobile",
             "backend": "Backend",
             "testing": "Testing",
+            "ai": "AI",
             "tools": "Tools"
         },
         "projects": "Featured projects",
         "allProjects": "See all projects",
         "writing": "What I write",
         "writingDescription": "Articles about what I learn and build.",
-        "allPosts": "See all posts"
+        "allPosts": "See all posts",
+        "summaryText": "I'm an orderly, creative and analytical person who thrives on self-directed learning. I'm passionate about sharing what I know and constantly expanding it. My goal is to become a Software Architect and make a real impact on education in Mexico through technology.",
+        "location": "Cancún, Quintana Roo, Mexico",
+        "languages": "Languages",
+        "languagesText": "Spanish (native) · English (intermediate)",
+        "education": "Education",
+        "certifications": "Certifications"
     }
 }

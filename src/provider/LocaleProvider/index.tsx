@@ -35,6 +35,12 @@ export interface Dictionary {
     contact?: string
     downloadCv?: string
     summary?: string
+    summaryText?: string
+    location?: string
+    languages?: string
+    languagesText?: string
+    education?: string
+    certifications?: string
     experience?: string
     skills?: string
     groups?: Record<string, string>
