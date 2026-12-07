@@ -41,14 +41,21 @@
     },
     "projects": {
         "title": "Last projects",
-        "more": "See all projects"
+        "more": "See all projects",
+        "card": {
+            "online": "Online",
+            "openSource": "Open source",
+            "visit": "Visit",
+            "code": "Code"
+        }
     },
     "skills": {
         "title": "Skills"
     },
     "aboutme": {
         "title": "About Me",
-        "description": "I am a creative and analytical individual with a penchant for organization. My self-taught journey has fueled my passion for both teaching and learning. Outside of my professional interests, I enjoy watching movies, engaging in deep conversations with my wife, running, and keeping abreast of the latest updates in programming languages. I'm always eager to dive into new subjects and expand my knowledge."
+        "description": "I am a creative and analytical individual with a penchant for organization. My self-taught journey has fueled my passion for both teaching and learning. Outside of my professional interests, I enjoy watching movies, engaging in deep conversations with my wife, running, and keeping abreast of the latest updates in programming languages. I'm always eager to dive into new subjects and expand my knowledge.",
+        "more": "See experience and CV"
     },
     "experiences": {
         "title": "Experiences"
@@ -78,5 +85,26 @@
     },
     "footer": {
         "rights": "All rights reserved."
+    },
+    "about": {
+        "title": "About me",
+        "description": "Experience, skills and projects of Jose Gonzalez Castro, software engineer.",
+        "contact": "Contact",
+        "downloadCv": "Download CV",
+        "summary": "Who I am",
+        "experience": "Experience",
+        "skills": "Skills",
+        "groups": {
+            "frontend": "Frontend",
+            "mobile": "Mobile",
+            "backend": "Backend",
+            "testing": "Testing",
+            "tools": "Tools"
+        },
+        "projects": "Featured projects",
+        "allProjects": "See all projects",
+        "writing": "What I write",
+        "writingDescription": "Articles about what I learn and build.",
+        "allPosts": "See all posts"
     }
 }

@@ -1,6 +1,7 @@
 "use client";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useContext, useEffect, useState } from "react";
 
 import { Logotipo } from "@components/Icons";
@@ -12,25 +13,23 @@ import { LocaleContext, Dictionary } from "@root/src/provider/LocaleProvider";
 import LocaleSwitcher from "../LocalSwitcher";
 import ThemeToggle from "../ThemeToggle";
 
-const SECTIONS = [
-  { id: "home",
+/** Top-level pages. Notes stay out on purpose: that section is reachable by URL only. */
+const PAGES = [
+  { path: "",
     key: "home" },
-  { id: "aboutme",
-    key: "aboutme" },
-  { id: "skills",
-    key: "skills" },
-  { id: "experiences",
-    key: "experiences" },
-  { id: "blog",
+  { path: "/posts",
     key: "blog" },
-  { id: "project",
-    key: "project" }
+  { path: "/projects",
+    key: "project" },
+  { path: "/about",
+    key: "aboutme" }
 ] as const;
 
 export default function Navbar({ locale }: { locale: Locale }) {
   const localeContext = useContext(LocaleContext);
   const t: Dictionary = localeContext?.state || {};
   const [ isOpen, setIsOpen ] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!isOpen) { return; }
@@ -41,8 +40,14 @@ export default function Navbar({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [ isOpen ]);
 
-  const links = SECTIONS.map(({ id, key }) => ({ href: `/${locale}#${id}`,
-    label: t?.nav?.[key] }));
+  const links = PAGES.map(({ path, key }) => {
+    const href = `/${locale}${path}`;
+    // Home matches exactly; other pages also match their children (/posts/<slug>).
+    const current = path === "" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+    return { href,
+      label: t?.nav?.[key],
+      current };
+  });
 
   return (
     <>
@@ -62,8 +67,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
             <div className="hidden md:flex md:items-center md:gap-4">
               <ul className="m-0 flex list-none items-center gap-1 p-0">
-                {links.map(({ href, label }) => (
-                  <li key={href}><Link href={href} className="nav-link">{label}</Link></li>
+                {links.map(({ href, label, current }) => (
+                  <li key={href}><Link href={href} className="nav-link" aria-current={current ? "page" : undefined}>{label}</Link></li>
                 ))}
               </ul>
               <div className="flex items-center gap-2 border-l border-border pl-4">
@@ -103,9 +108,9 @@ export default function Navbar({ locale }: { locale: Locale }) {
       >
         <div className="flex h-full flex-col gap-4 overflow-y-auto p-4 pt-20">
           <ul className="m-0 list-none space-y-1 p-0">
-            {links.map(({ href, label }) => (
+            {links.map(({ href, label, current }) => (
               <li key={href}>
-                <Link href={href} className="mobile-nav-link" onClick={() => setIsOpen(false)}>{label}</Link>
+                <Link href={href} className="mobile-nav-link" aria-current={current ? "page" : undefined} onClick={() => setIsOpen(false)}>{label}</Link>
               </li>
             ))}
           </ul>

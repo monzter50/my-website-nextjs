@@ -6,10 +6,8 @@ import React, { useContext } from "react";
 import { Astronaut, Starfield } from "@components/Space";
 import Wrapper from "@components/Surfaces/Wrapper";
 import { Button } from "@components/ui/button";
-import { SOCIALS } from "@lib/socials";
+import { CV_URL, SOCIALS } from "@lib/socials";
 import { LocaleContext, Dictionary } from "@root/src/provider/LocaleProvider";
-
-const CV_URL = "https://s3.amazonaws.com/monstercodes.dev/assets/CV+Jose+Antonio.pdf";
 
 export default function Header() {
   const localeContext = useContext(LocaleContext);
