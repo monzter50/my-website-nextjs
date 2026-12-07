@@ -8,7 +8,7 @@
         "cv": "Descargar CV"
     },
     "posts": {
-        "title": "Últimas publicaciónes",
+        "title": "Últimas publicaciones",
         "more": "Artículos anteriores",
         "empty": "Aún no hay publicaciones en órbita. Vuelve pronto.",
         "minRead": "min de lectura",
@@ -41,21 +41,28 @@
     },
     "projects": {
         "title": "Ultimos proyectos",
-        "more": "Ver todos los proyectos"
+        "more": "Ver todos los proyectos",
+        "card": {
+            "online": "En línea",
+            "openSource": "Código abierto",
+            "visit": "Visitar",
+            "code": "Código"
+        }
     },
     "skills": {
         "title": "Habilidades"
     },
     "aboutme": {
-        "title": "Sobre Mi",
-        "description": "Soy una persona creativa y analítica con una inclinación por la organización. Mi viaje autodidacta ha alimentado mi pasión por la enseñanza y el aprendizaje. Fuera de mis intereses profesionales, disfruto ver películas, entablar conversaciones profundas con mi esposa, correr y estar al tanto de las últimas actualizaciones en lenguajes de programación. Siempre estoy ansioso por sumergirme en nuevos temas y ampliar mis conocimientos."
+        "title": "Sobre mí",
+        "description": "Soy una persona creativa y analítica con una inclinación por la organización. Mi viaje autodidacta ha alimentado mi pasión por la enseñanza y el aprendizaje. Fuera de mis intereses profesionales, disfruto ver películas, entablar conversaciones profundas con mi esposa, correr y estar al tanto de las últimas actualizaciones en lenguajes de programación. Siempre estoy ansioso por sumergirme en nuevos temas y ampliar mis conocimientos.",
+        "more": "Ver experiencia y CV"
     },
     "experiences": {
         "title": "Experiencias"
     },
     "nav": {
         "home": "Inicio",
-        "aboutme": "Sobre Mi",
+        "aboutme": "Sobre mí",
         "skills": "Habilidades",
         "experiences": "Experiencia",
         "blog": "Blog",
@@ -78,5 +85,26 @@
     },
     "footer": {
         "rights": "Todos los derechos reservados."
+    },
+    "about": {
+        "title": "Sobre mí",
+        "description": "Experiencia, habilidades y proyectos de Jose Gonzalez Castro, ingeniero en software.",
+        "contact": "Contacto",
+        "downloadCv": "Descargar CV",
+        "summary": "Quién soy",
+        "experience": "Experiencia",
+        "skills": "Habilidades",
+        "groups": {
+            "frontend": "Frontend",
+            "mobile": "Mobile",
+            "backend": "Backend",
+            "testing": "Testing",
+            "tools": "Herramientas"
+        },
+        "projects": "Proyectos destacados",
+        "allProjects": "Ver todos los proyectos",
+        "writing": "Lo que escribo",
+        "writingDescription": "Artículos sobre lo que aprendo y construyo.",
+        "allPosts": "Ver todos los artículos"
     }
 }

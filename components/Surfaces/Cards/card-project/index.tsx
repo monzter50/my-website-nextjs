@@ -1,9 +1,21 @@
-import { ExternalLinkIcon, GithubIcon, CodeIcon, AlertCircleIcon } from "lucide-react";
+import { ExternalLinkIcon, GithubIcon, CodeIcon } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@components/ui/card";
 import { cn } from "@lib/utils";
+
+export interface CardProjectLabels {
+  online: string
+  openSource: string
+  visit: string
+  code: string
+}
+
+const DEFAULT_LABELS: CardProjectLabels = { online: "Online",
+  openSource: "Open source",
+  visit: "Visit",
+  code: "Code" };
 
 interface CardProjectProps {
   title: string
@@ -12,7 +24,9 @@ interface CardProjectProps {
   repoUrl?: string
   isOnline?: boolean
   technologies?: string[]
-  icon?: "code" | "web" | "app" | "data" | "ai" | "game" | "library" | "library"
+  icon?: "code" | "web" | "app" | "data" | "ai" | "game" | "library"
+  /** Localized UI strings; English by default. */
+  labels?: CardProjectLabels
 }
 
 export default function CardProject({
@@ -22,7 +36,8 @@ export default function CardProject({
   repoUrl,
   isOnline = true,
   technologies = [],
-  icon = "code"
+  icon = "code",
+  labels = DEFAULT_LABELS
 }: CardProjectProps) {
   // Map of icons for different project types
   const icons = {
@@ -141,23 +156,23 @@ export default function CardProject({
           </div>
           <CardTitle className="m-0 text-lg font-medium">{title}</CardTitle>
         </div>
-        <div className="flex items-center space-x-1">
+        <div className="flex shrink-0 items-center space-x-1">
           {isOnline
             ? (
               <Badge
                 variant="outline"
-                className="gap-1 border-success/40 bg-success/10 text-success"
+                className="gap-1 whitespace-nowrap border-success/40 bg-success/10 text-success"
               >
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-success" />
-                Online
+                {labels.online}
               </Badge>
             )
             : (
               <Badge
                 variant="outline"
-                className="border-border bg-muted text-muted-foreground"
+                className="whitespace-nowrap border-border bg-muted text-muted-foreground"
               >
-                Offline
+                {labels.openSource}
               </Badge>
             )}
         </div>
@@ -184,7 +199,7 @@ export default function CardProject({
               className="text-xs flex items-center space-x-1 rounded-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ExternalLinkIcon aria-hidden="true" className="w-3 h-3" />
-              <span>Visit</span>
+              <span>{labels.visit}</span>
             </Link>
           )}
           {repoUrl && (
@@ -195,16 +210,10 @@ export default function CardProject({
               className="text-xs flex items-center space-x-1 rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <GithubIcon aria-hidden="true" className="w-3 h-3" />
-              <span>Code</span>
+              <span>{labels.code}</span>
             </Link>
           )}
         </div>
-        {!isOnline && (
-          <div className="flex items-center text-xs text-muted-foreground">
-            <AlertCircleIcon aria-hidden="true" className="w-3 h-3 mr-1" />
-            <span>Maintenance</span>
-          </div>
-        )}
       </CardFooter>
     </Card>
   );

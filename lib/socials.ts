@@ -6,6 +6,9 @@ export interface SocialLink {
   Icon: LucideIcon
 }
 
+/** Résumé PDF, linked from the home header and the About page. */
+export const CV_URL = "https://s3.amazonaws.com/monstercodes.dev/assets/CV+Jose+Antonio.pdf";
+
 /** Author profiles, shown in the home header and the post author box. */
 export const SOCIALS: SocialLink[] = [
   { label: "GitHub",

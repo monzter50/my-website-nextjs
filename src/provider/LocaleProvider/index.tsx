@@ -24,9 +24,25 @@ export interface Dictionary {
   aboutme?: {
     title?: string
     description?: string
+    more?: string
   }
   experiences?: {
     title?: string
+  }
+  about?: {
+    title?: string
+    description?: string
+    contact?: string
+    downloadCv?: string
+    summary?: string
+    experience?: string
+    skills?: string
+    groups?: Record<string, string>
+    projects?: string
+    allProjects?: string
+    writing?: string
+    writingDescription?: string
+    allPosts?: string
   }
   posts?: {
     title?: string
@@ -56,6 +72,7 @@ export interface Dictionary {
   projects?: {
     title?: string
     more?: string
+    card?: Record<string, string>
   }
   skills?: {
     title?: string
