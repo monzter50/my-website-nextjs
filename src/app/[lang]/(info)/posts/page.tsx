@@ -5,6 +5,7 @@ import React from "react";
 import { CardBlog } from "@components/Surfaces";
 import PageLayout from "@components/Surfaces/PageLayout";
 import { getPublishedPosts } from "@lib/mdx";
+import { localeAlternates } from "@lib/site";
 import { IPostProps } from "@lib/types/posts.types";
 import { getDictionary } from "@root/get-dictionary";
 import { Locale } from "@root/i18n-config";
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const dictionary = await getDictionary(lang);
     
   return {
+    alternates: localeAlternates(lang, "/posts"),
     title: `${dictionary.posts.title} | Monster Codes`,
     description: `${dictionary.posts.title} - Monster Codes`,
   };

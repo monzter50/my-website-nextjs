@@ -6,6 +6,7 @@ import Blog from "@components/common/home/blog";
 import Header from "@components/Header";
 import Wrapper from "@components/Surfaces/Wrapper";
 import { getPublishedPosts } from "@lib/mdx";
+import { localeAlternates } from "@lib/site";
 import { getDictionary } from "@root/get-dictionary";
 import { Locale } from "@root/i18n-config";
 
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const dictionary = await getDictionary(lang);
     
   return {
+    alternates: localeAlternates(lang),
     title: dictionary.introduction.title,
     description: dictionary.aboutme.description,
   };

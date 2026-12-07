@@ -6,10 +6,12 @@ import { notFound } from "next/navigation";
 
 import renderMDX from "@components/MDX/custom-mdx";
 import Breadcrumb from "@components/Navigation/Breadcrumb";
+import { JsonLd } from "@components/SEO";
 import { Wrapper } from "@components/Surfaces";
 import { Avatar, AvatarFallback, AvatarImage } from "@components/ui/avatar";
 import { Badge } from "@components/ui/badge";
 import { getFileBySlug, getFiles, getPublishedPosts } from "@lib/mdx";
+import { AUTHOR_NAME, SITE_NAME, SITE_URL } from "@lib/site";
 import { SOCIALS } from "@lib/socials";
 import { IPostProps } from "@lib/types/posts.types";
 import { formatDate } from "@lib/utils";
@@ -41,6 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${meta.title} | Monster Codes`,
     description: meta.excerpt ?? "",
+    alternates: { canonical: `/${lang}/posts/${slug}` },
     openGraph: {
       title: meta.title ?? "",
       description: meta.excerpt ?? "",
@@ -48,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [ meta.author?.name ?? "Monster Codes" ],
       publishedTime: meta.date ?? "",
       tags: Array.isArray(meta.tags) ? meta.tags : undefined,
-      images: meta.coverImage ? [ meta.coverImage ] : undefined
+      images: [ meta.coverImage || `/api/og/${lang}/${slug}` ]
     }
   };
 }
@@ -88,6 +91,26 @@ export default async function Post({ params }: Props) {
   const tags = Array.isArray(meta.tags) ? meta.tags : [];
   const author = meta.author;
   const role = dictionary.introduction.subtitle.trim();
+  const url = `${SITE_URL}/${lang}/posts/${slug}`;
+
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: meta.title,
+    description: meta.excerpt,
+    datePublished: meta.date,
+    inLanguage: lang,
+    url,
+    mainEntityOfPage: url,
+    image: new URL(meta.coverImage || `/api/og/${lang}/${slug}`, SITE_URL).toString(),
+    keywords: tags.join(", ") || undefined,
+    author: { "@type": "Person",
+      name: author?.name ?? AUTHOR_NAME,
+      url: `${SITE_URL}/${lang}/about` },
+    publisher: { "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL }
+  };
   const morePosts = posts.filter((item) => item.slug !== slug).slice(0, MORE_POSTS);
 
   const breadcrumbItems = [
@@ -106,6 +129,7 @@ export default async function Post({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-background pb-20 pt-28">
+      <JsonLd data={article} />
       <Wrapper>
         {/* Header: kicker line, headline, deck and byline, InfoWorld-style. */}
         <header className="mx-auto max-w-3xl">
