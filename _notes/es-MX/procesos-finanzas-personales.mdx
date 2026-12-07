@@ -7,14 +7,13 @@ tags: ["finanzas", "procesos", "diagramas"]
 published: true
 locale: "es-MX"
 ---
-
 Esta nota es la primera idea de [Reflexiones: mi siguiente paso de aprendizaje](/es-MX/notes/learning-next-step): **crear e identificar mis procesos para mis finanzas personales**.
 
 Hoy todo vive en un Excel y la captura depende de cuándo me acuerdo. Antes de pasar a la app quiero tener claro *qué hago, cuándo y con qué*. Así sabré qué automatizar y qué no.
 
 ### Mapa de procesos
 
-Son cuatro procesos que se alimentan entre sí: Crear presupuesto, la captura diaria llena el presupuesto, la revisión semanal corrige errores y el cierre de mes genera el siguiente presupuesto.
+Son cuatro procesos que se alimentan entre sí: el presupuesto mensual define el plan, la captura diaria lo va llenando, la revisión semanal corrige errores y el cierre de mes genera el siguiente presupuesto.
 
 ```mermaid title="Cómo se conectan los procesos"
 flowchart TD
@@ -29,9 +28,9 @@ flowchart TD
 
 Hoy tengo estructurado cómo armo el presupuesto. La propuesta es partir de los ingresos esperados y de lo que voy a gastar este mes, tomando en cuenta lo que gasté el mes anterior, no de lo que *creo* que gasto.
 
-Aun no se como ajustar de forma real mi presupuesto, si mis gastos son mas altos y que estrategia puedo tomar en esos presupuesto.
+Aún no sé cómo ajustar de forma real mi presupuesto si mis gastos son más altos, ni qué estrategia puedo tomar en esos presupuestos.
 
-El diagrama que mas o menos creo que puede ser es algo como:
+El diagrama que más o menos creo que puede ser es algo así:
 
 ```mermaid
 flowchart TD
@@ -43,8 +42,6 @@ flowchart TD
   F --> D
   E -- Sí --> G[Presupuesto listo]
 ```
-
-
 
 ### 2. Capturar transacciones (diario)
 
@@ -91,9 +88,12 @@ sequenceDiagram
 - Comparar presupuesto contra gasto real por categoría.
 - Anotar qué salió distinto y por qué; eso alimenta el presupuesto del siguiente mes.
 
+**Problemas para cuadrar las tarjetas de crédito.**
+Normalmente hago mis pagos con tarjetas de crédito, ya que me dan cashback y otros beneficios. Me gustaría profundizar en mis revisiones semanales y en cómo llevar mejor mi control.
+
 ### Del Excel a la app
 
-No quiero migrar todo de golpe. La idea es mover un proceso a la vez y usar el Excel como respaldo mientras confío en la app.
+Me gustaría dejar de usar Excel para aprovechar mis habilidades como desarrollador de software, pero hasta ahorita no he sentido la necesidad de hacerlo. Eso es lo que quiero cambiar: sentir la necesidad de usar mi aplicación. Aun así, no quiero migrar todo de golpe. La idea es mover un proceso a la vez y usar el Excel como respaldo mientras confío en la app.
 
 ```mermaid
 timeline
