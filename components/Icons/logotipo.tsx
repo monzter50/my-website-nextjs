@@ -2,13 +2,19 @@ import * as React from "react";
 interface LogotipoProp {
   width: number | string
   height: number | string
+  /** Only the helmet, without the "MONSTER_CODES" wordmark. */
+  mark?: boolean
+  className?: string
 }
 
-const Logotipo = ({ width = 100, height = 50 }: LogotipoProp) => (
+const Logotipo = ({ width = 100, height = 50, mark = false, className }: LogotipoProp) => (
   <svg
-    viewBox="100 250 1080 600"
+    // The mark is a crop of the same artwork, so both stay in sync.
+    viewBox={mark ? "380 322 320 264" : "100 250 1080 600"}
     width={width}
     height={height}
+    className={className}
+    aria-hidden="true"
   >
     <defs>
       <style>{".cls-1{fill:currentColor}"}</style>
