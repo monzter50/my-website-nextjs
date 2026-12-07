@@ -1,4 +1,4 @@
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, FileText, Languages, MapPin } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -8,10 +8,10 @@ import { CardProject } from "@components/Surfaces";
 import PageLayout from "@components/Surfaces/PageLayout";
 import Section from "@components/Surfaces/Section";
 import { Button } from "@components/ui/button";
-import { experiences } from "@lib/data";
+import { certifications, education, experiences } from "@lib/data";
 import { getPublishedPosts } from "@lib/mdx";
 import { PROJECTS } from "@lib/projects";
-import { SKILL_GROUPS } from "@lib/skills";
+import { isSkillIcon, SKILL_GROUPS } from "@lib/skills";
 import { CV_URL, SOCIALS } from "@lib/socials";
 import { formatDate } from "@lib/utils";
 import { getDictionary } from "@root/get-dictionary";
@@ -52,6 +52,13 @@ export default async function AboutPage({ params }: Props) {
       <p className="m-0 text-lg text-muted-foreground">
         {dictionary.introduction.title} · <span className="text-cosmic font-semibold">{dictionary.introduction.subtitle.trim()}</span>
       </p>
+      <ul className="m-0 mt-3 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-sm text-muted-foreground">
+        <li className="flex items-center gap-1.5"><MapPin aria-hidden="true" className="h-4 w-4 text-primary" />{t.location}</li>
+        <li className="flex items-center gap-1.5">
+          <Languages aria-hidden="true" className="h-4 w-4 text-primary" />
+          <span className="sr-only">{t.languages}: </span>{t.languagesText}
+        </li>
+      </ul>
       <div className="mt-6 flex flex-wrap items-center gap-2" aria-label={t.contact}>
         <Button asChild>
           <a href={CV_URL} target="_blank" rel="noopener noreferrer">
@@ -79,11 +86,17 @@ export default async function AboutPage({ params }: Props) {
         href: `/${lang}/about` } ]}
     >
       <Section id="summary" title={t.summary} className="pt-6">
-        <p className="m-0 max-w-3xl font-roboto text-lg leading-relaxed text-muted-foreground">{dictionary.aboutme.description}</p>
+        <p className="m-0 max-w-3xl font-roboto text-lg leading-relaxed text-muted-foreground">{t.summaryText}</p>
       </Section>
 
       <Section id="experience" title={t.experience}>
-        <Timeline experiences={experiences} />
+        <Timeline
+          experiences={experiences.map((item) => ({ title: item.company,
+            job: item.job[lang],
+            date: item.date[lang],
+            description: item.description[lang],
+            skills: item.skills }))}
+        />
       </Section>
 
       <Section id="skills" title={t.skills}>
@@ -94,7 +107,9 @@ export default async function AboutPage({ params }: Props) {
               <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
                 {skills.map((skill) => (
                   <li key={skill} className="rounded-lg border border-border bg-background">
-                    <SkillsIcon icon={skill} direction="horizontal" size={20} />
+                    {isSkillIcon(skill)
+                      ? <SkillsIcon icon={skill} direction="horizontal" size={20} />
+                      : <span className="flex items-center px-3 py-2 text-sm font-medium">{skill}</span>}
                   </li>
                 ))}
               </ul>
@@ -102,6 +117,24 @@ export default async function AboutPage({ params }: Props) {
           ))}
         </div>
       </Section>
+
+      <div className="grid gap-x-12 md:grid-cols-2">
+        <Section id="education" title={t.education} className="py-8">
+          <ul className="m-0 list-none space-y-4 p-0">
+            {education.map((item) => (
+              <li key={item.school}>
+                <p className="m-0 font-semibold text-foreground">{item.degree[lang]}</p>
+                <p className="m-0 text-sm text-muted-foreground">{item.school} · {item.years}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+        <Section id="certifications" title={t.certifications} className="py-8">
+          <ul className="m-0 list-disc space-y-1.5 pl-5 font-roboto text-muted-foreground marker:text-primary">
+            {certifications.map((name) => <li key={name}>{name}</li>)}
+          </ul>
+        </Section>
+      </div>
 
       <Section id="projects" title={t.projects} action={{ href: `/${lang}/projects`,
         label: t.allProjects }}>

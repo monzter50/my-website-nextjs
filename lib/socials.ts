@@ -18,6 +18,6 @@ export const SOCIALS: SocialLink[] = [
     href: "https://codepen.io/monstercodes",
     Icon: Codepen },
   { label: "LinkedIn",
-    href: "https://www.linkedin.com/in/jose-gonzalez-b32228138/",
+    href: "https://www.linkedin.com/in/jose-antonio-gonzalez-castro-b32228138/",
     Icon: Linkedin }
 ];

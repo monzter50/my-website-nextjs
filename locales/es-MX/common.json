@@ -99,12 +99,19 @@
             "mobile": "Mobile",
             "backend": "Backend",
             "testing": "Testing",
+            "ai": "IA",
             "tools": "Herramientas"
         },
         "projects": "Proyectos destacados",
         "allProjects": "Ver todos los proyectos",
         "writing": "Lo que escribo",
         "writingDescription": "Artículos sobre lo que aprendo y construyo.",
-        "allPosts": "Ver todos los artículos"
+        "allPosts": "Ver todos los artículos",
+        "summaryText": "Soy una persona ordenada, creativa y analítica, y aprendo de forma autodidacta. Me apasiona compartir lo que sé y seguir aprendiendo. Mi meta es convertirme en arquitecto de software y tener un impacto real en la educación en México a través de la tecnología.",
+        "location": "Cancún, Quintana Roo, México",
+        "languages": "Idiomas",
+        "languagesText": "Español (nativo) · Inglés (intermedio)",
+        "education": "Educación",
+        "certifications": "Certificaciones"
     }
 }
