@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { CardProject } from "@components/Surfaces";
 import PageLayout from "@components/Surfaces/PageLayout";
 import { PROJECTS } from "@lib/projects";
+import { localeAlternates } from "@lib/site";
 import { getDictionary } from "@root/get-dictionary";
 import { Locale } from "@root/i18n-config";
 
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const dictionary = await getDictionary(lang);
     
   return {
+    alternates: localeAlternates(lang, "/projects"),
     title: `${dictionary.nav.project} | Monster Codes`,
     description: `${dictionary.nav.project} - Monster Codes`,
   };

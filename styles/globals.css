@@ -377,3 +377,87 @@ figure[data-rehype-pretty-code-figure] [data-highlighted-chars] {
   box-shadow: 0 0 0 1px hsl(var(--primary) / 0.35);
   padding: 0.1rem 0.2rem;
 }
+
+/* Printing (or "Save as PDF") gives a clean, light document: used as the CV from /about. */
+@media print {
+  /* The light palette, even when the dark theme is on. */
+  .dark {
+    --background: 220 40% 98%;
+    --foreground: 228 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 228 45% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 228 45% 12%;
+    --primary: 221 83% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 35% 93%;
+    --secondary-foreground: 228 45% 18%;
+    --muted: 222 30% 94%;
+    --muted-foreground: 225 15% 38%;
+    --accent: 225 40% 92%;
+    --accent-foreground: 228 45% 15%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 22% 86%;
+    --input: 222 22% 86%;
+    --ring: 221 83% 48%;
+    --radius: 0.75rem;
+    --chart-1: 221 83% 48%;
+    --chart-2: 262 70% 52%;
+    --chart-3: 152 65% 30%;
+    --chart-4: 35 90% 45%;
+    --chart-5: 330 70% 50%;
+
+    /* Space extras */
+    --nebula: 262 70% 52%;
+    --success: 152 65% 30%;
+    --warning: 32 95% 38%;
+    --star: 228 40% 30%;
+    --space-from: 220 70% 94%;
+    --space-to: 265 60% 95%;
+    /* Mascot palette (brand illustration); the same in both themes. */
+    --suit: 205 75% 84%;
+    --suit-shade: 215 52% 56%;
+    --suit-dark: 220 38% 30%;
+    --suit-line: 226 45% 12%;
+  }
+
+  /* White paper instead of the tinted page background. */
+  :root,
+  .dark {
+    --background: 0 0% 100%;
+  }
+
+  /* overflow-x: hidden makes html/body scroll containers, and Chrome clips printed content to them. */
+  html,
+  body {
+    overflow: visible !important;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+
+  nav,
+  footer,
+  #mobile-menu,
+  .starfield,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  .space-gradient {
+    background: none !important;
+  }
+
+  li,
+  figure,
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
