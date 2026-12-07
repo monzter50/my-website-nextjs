@@ -24,20 +24,41 @@ export interface Dictionary {
   aboutme?: {
     title?: string
     description?: string
+    more?: string
   }
   experiences?: {
     title?: string
+  }
+  about?: {
+    title?: string
+    description?: string
+    contact?: string
+    downloadCv?: string
+    summary?: string
+    summaryText?: string
+    location?: string
+    languages?: string
+    languagesText?: string
+    education?: string
+    certifications?: string
+    experience?: string
+    skills?: string
+    groups?: Record<string, string>
+    projects?: string
+    allProjects?: string
+    writing?: string
+    writingDescription?: string
+    allPosts?: string
   }
   posts?: {
     title?: string
     more?: string
     empty?: string
     minRead?: string
-    back?: string
-    previous?: string
-    next?: string
     copy?: string
     copied?: string
+    diagram?: string
+    diagramError?: string
     callout?: {
       info?: string
       tip?: string
@@ -45,9 +66,19 @@ export interface Dictionary {
       danger?: string
     }
   }
+  notes?: {
+    title?: string
+    description?: string
+    empty?: string
+    back?: string
+    topic?: string
+    tags?: string
+    draft?: string
+  }
   projects?: {
     title?: string
     more?: string
+    card?: Record<string, string>
   }
   skills?: {
     title?: string

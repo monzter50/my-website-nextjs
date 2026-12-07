@@ -20,7 +20,7 @@ src/app/[lang]/            routes — every route is locale-prefixed
   ├─ root-document.tsx     shared <html>: theme + locale providers, <Layout>
   ├─ (home)/               layout.tsx, page.tsx (home sections)
   └─ (info)/               pages with the <PageLayout> header band
-       posts/, posts/[slug]/, projects/, [...rest]/ (→ notFound), not-found.tsx
+       posts/, posts/[slug]/, notes/, notes/[slug]/, projects/, [...rest]/ (→ notFound), not-found.tsx
 src/middleware.ts          redirects un-prefixed paths to the negotiated locale
 src/provider/              client context providers (LocaleProvider, ThemeProvider)
 
@@ -31,10 +31,12 @@ components/                all UI (alias @components/*)
   └─ common/home/<section> home-page sections (aboutme, skills, blog, …)
 lib/                       pure helpers & content loaders (alias @lib/*)
   ├─ mdx.ts                read/parse _posts (fs; server only)
+  ├─ notes.ts              read/parse _notes; drafts visible in dev only
   ├─ mdx-options.ts        remark/rehype plugins for compileMDX
   ├─ data.ts               static data (experiences)
   └─ types/                shared types
 _posts/<locale>/*.mdx      blog content, one folder per locale
+_notes/<locale>/*.mdx      study notes & reflections (title, date, excerpt, topic, tags, published)
 locales/<locale>/common.json   UI dictionary
 i18n-config.ts, get-dictionary.ts   (alias @root/*)
 ```
@@ -53,6 +55,11 @@ Use them instead of `../../`. Note `jest.config.js` maps every alias except
    - Blog posts → `lib/mdx.ts` (`getPublishedPosts(locale)` for lists, newest
      first; `getFileBySlug`, `getFiles`) called from a Server Component. Never import `fs`/`lib/mdx`
      into a client component.
+   - Study notes → `lib/notes.ts` (`getNotes(locale)`, `getNoteBySlug`). Notes with
+     `published: false` render in `pnpm dev` with a draft badge and are excluded from production.
+   - New content folder? Give it its own loader with a literal
+     `path.join(process.cwd(), "_<folder>")` constant. A directory passed in as a variable makes
+     Next's file tracing bundle the whole project (the 610 MB Vercel function bug).
    - Static lists (experiences, projects, skills) → a typed constant in
      `lib/` (prefer this over inline arrays in a page).
    - Remote data → `fetch` in a Server Component. `services/RequestFactory.ts`
@@ -101,11 +108,11 @@ the themed `(info)/not-found.tsx`; call `notFound()` for missing content too.
   `<Name>.module.css` (legacy — prefer Tailwind for new code).
 - Type props with an explicit `interface`. No `any` — the codebase was
   cleaned of it; keep it that way.
-- Dependencies: **yarn only** (`yarn add`, `yarn remove`, `yarn install`); commit
-  `yarn.lock`. Never `npm install`. See `CLAUDE.md`.
+- Dependencies: **pnpm only** (`pnpm add`, `pnpm remove`, `pnpm install`); commit
+  `pnpm-lock.yaml`. Never `npm install` / `yarn`. See `CLAUDE.md`.
 - ESLint style comes from the shared `@aglaya/eslint-config/next` preset
   (`.eslintrc.json`), enforced by lint-staged. Match the surrounding code
-  (2-space indent, double quotes, semicolons) and run `yarn lint --fix`.
+  (2-space indent, double quotes, semicolons) and run `pnpm lint --fix`.
 - Dates: format with `date-fns` or `lib/utils.formatDate`, and respect the
   current locale rather than hard-coding `"en-US"`/`"es-ES"`.
 
@@ -124,4 +131,4 @@ the themed `(info)/not-found.tsx`; call `notFound()` for missing content too.
   `src/app/[lang]/root-document.tsx` (theme + locale providers, navbar and
   footer, `lang={lang}`). Change it there, not per layout.
 - Relying on `next build` to catch type errors: `next.config.js` sets
-  `typescript.ignoreBuildErrors: true`, so run `yarn tsc --noEmit` yourself.
+  `typescript.ignoreBuildErrors: true`, so run `pnpm tsc --noEmit` yourself.

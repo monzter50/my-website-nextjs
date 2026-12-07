@@ -1,0 +1,59 @@
+---
+title: "Diagramas: plantilla"
+date: "2026-12-04"
+excerpt: "Ejemplos de diagramas de flujo, secuencia y mapas mentales para copiar en otras notas."
+topic: "Plantillas"
+tags: ["diagramas", "mermaid"]
+published: false
+locale: "es-MX"
+---
+
+Escribe un bloque de código con el lenguaje `mermaid` y se dibuja como diagrama. El `title` es opcional y se muestra como pie de figura.
+
+### Diagrama de flujo
+
+```mermaid title="Proceso de captura de una transacción"
+flowchart TD
+  A[Recibo un gasto o ingreso] --> B{¿Tiene presupuesto?}
+  B -- Sí --> C[Registrar en la categoría]
+  B -- No --> D[Crear presupuesto]
+  D --> C
+  C --> E[Revisar balance semanal]
+```
+
+### Secuencia
+
+```mermaid title="Captura con Claude Code y el MCP"
+sequenceDiagram
+  actor Yo
+  participant Claude as Claude Code
+  participant MCP as MCP de finanzas
+  Yo->>Claude: Comparto el screenshot
+  Claude->>MCP: Registra la transacción
+  MCP-->>Claude: OK + balance
+  Claude-->>Yo: Resumen del presupuesto
+```
+
+### Mapa mental
+
+```mermaid
+mindmap
+  root((Aprendizaje))
+    Finanzas
+      Presupuesto
+      Captura
+    Tecnología
+      Web
+      Mobile
+      Infra
+```
+
+### Línea de tiempo
+
+```mermaid
+timeline
+  title Plan
+  Diciembre : Procesos de captura
+  Enero : Migrar de Excel a la app
+  Febrero : Subir el MCP
+```

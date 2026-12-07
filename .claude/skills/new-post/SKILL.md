@@ -24,7 +24,10 @@ slug** and must be identical across locales for a translated post.
 ---
 title: "React + Principios Solid"
 excerpt: "One or two sentences shown on cards and used as meta description."
-coverImage: ""
+category: "React"                   # kicker above the title; defaults to "Artículo"/"Article"
+tags: ["React", "SOLID"]            # topic pills at the end of the post
+coverImage: ""                      # optional lead image: /public path or allowed remote URL
+coverCredit: ""                     # optional "Credit: …" line under the cover image
 date: "2023-12-04T14:05:07.322Z"   # ISO 8601; drives sort + display
 published: true                     # false = draft, hidden from lists
 author:
@@ -39,8 +42,13 @@ locale: "es-MX"                     # must match the folder
 - `published` **and** `locale` are both required for the post to be listed
   (pages filter on `post.published && post.locale === locale`).
 - `excerpt` doubles as `description` for SEO unless you also set `description`.
-- `author.name` is expected: cards and the post header show it with an avatar
-  (`author.picture` optional).
+- `author.name` is expected: cards, the post byline and the author box show it
+  with an avatar (`author.picture` optional). The author box's role and bio come
+  from the dictionary (`introduction.subtitle`, `aboutme.description`) and the
+  social links from `lib/socials.ts`.
+- The post page has an editorial layout: kicker line (category · date · reading
+  time), headline, excerpt as the deck, byline, optional cover, body, then tags,
+  author box and "More from this author" (up to 4 other published posts).
 
 ### 3. Body
 - Start with `##` headings; the page renders the `title` as the `<h1>`.
@@ -53,6 +61,10 @@ locale: "es-MX"                     # must match the folder
 - GFM works (`remark-gfm`): tables, task lists, strikethrough.
 - Callouts: `<Callout type="info|tip|warning|danger" title="Optional">…</Callout>`;
   without `title` it shows the localized type name.
+- Diagrams: a ```mermaid fence (optional caption: ```mermaid title="…") renders as a themed
+  diagram (flowchart, sequenceDiagram, mindmap, timeline, …). `lib/remark-mermaid.ts` turns it into
+  `<Mermaid>`; the source shows as a fallback until it loads or if the syntax is wrong.
+  `_notes/es-MX/diagramas.mdx` (draft) has examples.
 - next-mdx-remote 6 blocks JavaScript expressions in MDX: pass component
   props as strings (`height="400"`, not `height={400}`) and don't rely on
   `import`/`export` or `{expressions}` outside code fences.
@@ -63,10 +75,10 @@ locale: "es-MX"                     # must match the folder
 
 ### 4. Verify
 ```bash
-yarn dev   # open /es-MX/posts and /es-MX/posts/<slug> (and /en-US/...)
+pnpm dev   # open /es-MX/posts and /es-MX/posts/<slug> (and /en-US/...)
 ```
 Check: listed on both the home "Last Posts" section and `/posts`, date shows,
-code is highlighted, no console errors. Then `yarn lint`.
+code is highlighted, no console errors. Then `pnpm lint`.
 
 ## Done means
 - File in the right locale folder, frontmatter complete, `locale` matches folder.

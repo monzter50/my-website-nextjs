@@ -12,11 +12,17 @@
         "more": "Previous articles",
         "empty": "No posts in orbit yet. Check back soon.",
         "minRead": "min read",
-        "back": "Back to blog",
-        "previous": "Previous post",
-        "next": "Next post",
         "copy": "Copy code",
         "copied": "Copied",
+        "by": "by",
+        "article": "Article",
+        "topics": "Topics",
+        "aboutAuthor": "About the author",
+        "moreFromAuthor": "More from this author",
+        "allPosts": "See all posts",
+        "credit": "Credit",
+        "diagram": "Diagram",
+        "diagramError": "Couldn't draw this diagram; showing its source.",
         "callout": {
             "info": "Note",
             "tip": "Tip",
@@ -24,16 +30,32 @@
             "danger": "Danger"
         }
     },
+    "notes": {
+        "title": "Notes & reflections",
+        "description": "Notes on what I'm studying and reflections on what I learn along the way.",
+        "empty": "No notes in the log yet. Check back soon.",
+        "back": "Back to notes",
+        "topic": "Study topic",
+        "tags": "Tags",
+        "draft": "Draft"
+    },
     "projects": {
         "title": "Last projects",
-        "more": "See all projects"
+        "more": "See all projects",
+        "card": {
+            "online": "Online",
+            "openSource": "Open source",
+            "visit": "Visit",
+            "code": "Code"
+        }
     },
     "skills": {
         "title": "Skills"
     },
     "aboutme": {
         "title": "About Me",
-        "description": "I am a creative and analytical individual with a penchant for organization. My self-taught journey has fueled my passion for both teaching and learning. Outside of my professional interests, I enjoy watching movies, engaging in deep conversations with my wife, running, and keeping abreast of the latest updates in programming languages. I'm always eager to dive into new subjects and expand my knowledge."
+        "description": "I am a creative and analytical individual with a penchant for organization. My self-taught journey has fueled my passion for both teaching and learning. Outside of my professional interests, I enjoy watching movies, engaging in deep conversations with my wife, running, and keeping abreast of the latest updates in programming languages. I'm always eager to dive into new subjects and expand my knowledge.",
+        "more": "See experience and CV"
     },
     "experiences": {
         "title": "Experiences"
@@ -44,6 +66,7 @@
         "skills": "Skills",
         "experiences": "Experiences",
         "blog": "Blog",
+        "notes": "Notes",
         "project": "Projects",
         "menu": "Open main menu",
         "close": "Close menu",
@@ -62,5 +85,33 @@
     },
     "footer": {
         "rights": "All rights reserved."
+    },
+    "about": {
+        "title": "About me",
+        "description": "Experience, skills and projects of Jose Gonzalez Castro, software engineer.",
+        "contact": "Contact",
+        "downloadCv": "Download CV",
+        "summary": "Who I am",
+        "experience": "Experience",
+        "skills": "Skills",
+        "groups": {
+            "frontend": "Frontend",
+            "mobile": "Mobile",
+            "backend": "Backend",
+            "testing": "Testing",
+            "ai": "AI",
+            "tools": "Tools"
+        },
+        "projects": "Featured projects",
+        "allProjects": "See all projects",
+        "writing": "What I write",
+        "writingDescription": "Articles about what I learn and build.",
+        "allPosts": "See all posts",
+        "summaryText": "I'm an orderly, creative and analytical person who thrives on self-directed learning. I'm passionate about sharing what I know and constantly expanding it. My goal is to become a Software Architect and make a real impact on education in Mexico through technology.",
+        "location": "Cancún, Quintana Roo, Mexico",
+        "languages": "Languages",
+        "languagesText": "Spanish (native) · English (intermediate)",
+        "education": "Education",
+        "certifications": "Certifications"
     }
 }

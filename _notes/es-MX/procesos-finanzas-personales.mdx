@@ -1,0 +1,111 @@
+---
+title: "Mis procesos de finanzas personales"
+date: "2026-12-04"
+excerpt: "Identificar y dibujar los procesos con los que capturo, presupuesto y reviso mis finanzas, para después llevarlos a la app."
+topic: "Finanzas"
+tags: ["finanzas", "procesos", "diagramas"]
+published: true
+locale: "es-MX"
+---
+Esta nota es la primera idea de [Reflexiones: mi siguiente paso de aprendizaje](/es-MX/notes/learning-next-step): **crear e identificar mis procesos para mis finanzas personales**.
+
+Hoy todo vive en un Excel y la captura depende de cuándo me acuerdo. Antes de pasar a la app quiero tener claro *qué hago, cuándo y con qué*. Así sabré qué automatizar y qué no.
+
+### Mapa de procesos
+
+Son cuatro procesos que se alimentan entre sí: el presupuesto mensual define el plan, la captura diaria lo va llenando, la revisión semanal corrige errores y el cierre de mes genera el siguiente presupuesto.
+
+```mermaid title="Cómo se conectan los procesos"
+flowchart TD
+  P[Crear presupuesto<br/>mensual] --> C[Capturar transacciones<br/>diario]
+  C --> R[Revisión<br/>semanal]
+  R -->|ajustes| C
+  R --> M[Cierre de mes]
+  M -->|aprendizajes| P
+```
+
+### 1. Crear el presupuesto (mensual)
+
+Hoy tengo estructurado cómo armo el presupuesto. La propuesta es partir de los ingresos esperados y de lo que voy a gastar este mes, tomando en cuenta lo que gasté el mes anterior, no de lo que *creo* que gasto.
+
+Aún no sé cómo ajustar de forma real mi presupuesto si mis gastos son más altos, ni qué estrategia puedo tomar en esos presupuestos.
+
+El diagrama que más o menos creo que puede ser es algo así:
+
+```mermaid
+flowchart TD
+  A[Ingresos esperados del mes] --> B[Gastos fijos<br/>renta, servicios, deudas]
+  B --> C[Ahorro y pago de deudas]
+  C --> D[Gastos variables<br/>según el mes anterior]
+  D --> E{¿Ingresos - gastos ≥ 0?}
+  E -- No --> F[Recortar variables]
+  F --> D
+  E -- Sí --> G[Presupuesto listo]
+```
+
+### 2. Capturar transacciones (diario)
+
+El objetivo es que cada gasto o ingreso quede registrado **el mismo día**, con su cuenta y su categoría, para que los datos dejen de parecer un estimado.
+
+```mermaid title="Captura de una transacción"
+flowchart TD
+  A[Gasto o ingreso] --> B{¿Tengo el comprobante?}
+  B -- Sí --> C[Screenshot o foto]
+  B -- No --> D[Anotar monto, fecha y concepto]
+  C --> E[Claude Code + MCP lo registra]
+  D --> E
+  E --> F{¿Tiene categoría<br/>y cuenta?}
+  F -- No --> G[Asignar categoría y cuenta]
+  G --> H[Transacción registrada]
+  F -- Sí --> H
+```
+
+- **Cuándo:** al momento, o como máximo al final del día.
+- **Entrada:** comprobante, screenshot o nota rápida.
+- **Salida:** una fila con fecha, monto, cuenta, categoría y concepto.
+
+### 3. Revisión semanal
+
+Una vez por semana comparo lo capturado contra las cuentas reales. Aquí es donde aparecen los errores que hoy hacen que mis números parezcan estimados.
+
+```mermaid title="Revisión semanal"
+sequenceDiagram
+  actor Yo
+  participant Banco as Banco / apps
+  participant Hoja as Excel (o la app)
+  Yo->>Banco: Reviso saldos y movimientos
+  Yo->>Hoja: Comparo contra lo capturado
+  alt Falta o sobra algo
+    Yo->>Hoja: Corrijo o agrego la transacción
+  end
+  Hoja-->>Yo: Balance por presupuesto
+  Yo->>Yo: ¿Voy bien o ajusto la semana?
+```
+
+### 4. Cierre de mes
+
+- Confirmar que los saldos de todas las cuentas coinciden.
+- Comparar presupuesto contra gasto real por categoría.
+- Anotar qué salió distinto y por qué; eso alimenta el presupuesto del siguiente mes.
+
+**Problemas para cuadrar las tarjetas de crédito.**
+Normalmente hago mis pagos con tarjetas de crédito, ya que me dan cashback y otros beneficios. Me gustaría profundizar en mis revisiones semanales y en cómo llevar mejor mi control.
+
+### Del Excel a la app
+
+Me gustaría dejar de usar Excel para aprovechar mis habilidades como desarrollador de software, pero hasta ahorita no he sentido la necesidad de hacerlo. Eso es lo que quiero cambiar: sentir la necesidad de usar mi aplicación. Aun así, no quiero migrar todo de golpe. La idea es mover un proceso a la vez y usar el Excel como respaldo mientras confío en la app.
+
+```mermaid
+timeline
+  title Transición
+  Paso 1 : Documentar los procesos (esta nota)
+  Paso 2 : Captura diaria en la app
+  Paso 3 : Presupuesto mensual en la app
+  Paso 4 : Revisión y cierre en la app, dejar el Excel
+```
+
+### Pendientes
+
+- [ ] Definir mis categorías finales.
+- [ ] Elegir día y hora fija para la revisión semanal.
+- [ ] Medir cuántas transacciones se me olvidan por semana.

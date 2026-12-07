@@ -38,7 +38,8 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/api") ||          // API routes
     pathname.startsWith("/img") ||          // Images directory
     pathname.includes(".") ||               // Files with extensions (favicon.ico, etc.)
-    pathname === "/sitemap.xml"             // Sitemap
+    pathname === "/sitemap.xml" ||          // Sitemap
+    pathname === "/robots.txt"              // Robots
   ) {
     return;
   }
