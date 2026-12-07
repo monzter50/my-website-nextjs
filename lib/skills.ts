@@ -1,10 +1,13 @@
-import { Icon } from "@components/dataDisplay/SkillsIcon/SkillsIcon.type";
+import { Icon, MappingComponent } from "@components/dataDisplay/SkillsIcon/SkillsIcon.type";
 
 export type SkillKey = keyof typeof Icon;
 export type SkillGroup = "frontend" | "mobile" | "backend" | "testing" | "ai" | "tools";
 
 /** Skills with a logo in components/Icons; anything else renders as a text chip. */
 export const isSkillIcon = (skill: string): skill is SkillKey => skill in Icon;
+
+/** Display name: the logo's title ("ReactJs") or the text itself. */
+export const skillLabel = (skill: string) => (isSkillIcon(skill) ? MappingComponent[skill].title : skill);
 
 /** Skills grouped by area; the About page labels each group from the dictionary (`about.groups`). */
 export const SKILL_GROUPS: Array<{ group: SkillGroup; skills: string[] }> = [
