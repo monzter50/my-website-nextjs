@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.2.1 — 2026-12-08
+
+### Docs
+- Personal finance processes note: how I fill my spreadsheet today, how credit cards, installments
+  and cashback work, open questions, and proposals for budgeting around statement cuts and marking
+  planned vs. unplanned spending (#48).
+
+### Chores
+- Git hooks are executable again, so commits run lint and commitlint (#49).
+
 ## v2.2.0 — 2026-12-07
 
 ### Features

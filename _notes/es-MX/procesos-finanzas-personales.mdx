@@ -88,8 +88,179 @@ sequenceDiagram
 - Comparar presupuesto contra gasto real por categoría.
 - Anotar qué salió distinto y por qué; eso alimenta el presupuesto del siguiente mes.
 
-**Problemas para cuadrar las tarjetas de crédito.**
+### Cómo lleno mi Excel hoy
+
+Antes de migrar necesito escribir cómo lo hago hoy, paso por paso, porque ahí están los detalles que la app tiene que resolver. Aquí no van montos, solo cómo está armado.
+
+#### Las hojas
+
+
+| Hoja               | Para qué la uso                                                                | Proceso              |
+| ------------------ | ------------------------------------------------------------------------------ | -------------------- |
+| Línea de tiempo    | Eventos del año: cumpleaños, bonos, pagos anuales y bimestrales                | Presupuesto          |
+| Income             | Ingresos esperados del mes                                                     | Presupuesto          |
+| Expenses           | Presupuesto por categoría, esperado contra real, separado en fijos y variables | Presupuesto y cierre |
+| Budget track       | Cada transacción                                                               | Captura              |
+| Tarjeta de crédito | Compras a meses sin intereses                                                  | Tarjetas             |
+| Plan Aguinaldo     | Reparto del aguinaldo en bolsas, con lo gastado y lo disponible de cada una    | Presupuesto          |
+| Flujo de caja      | Total de cargos, abonos y balance del periodo                                  | Cierre               |
+
+
+Al escribirlo salen dos procesos que no estaban en el mapa:
+
+- **El plan del año.** La línea de tiempo me avisa qué meses traen gastos o ingresos especiales, y eso entra al presupuesto de ese mes.
+- **Los ingresos extraordinarios.** El aguinaldo tiene su propio presupuesto, repartido en bolsas, aparte del presupuesto del mes.
+
+En *Expenses* también tengo una validación que reparte el gasto entre básicos, ahorro y lujos.
+
+#### Una transacción
+
+Cada fila de *Budget track* tiene: concepto, comercio, categoría, monto, fecha, método de pago, tarjeta usada, dueño, si ya se pagó la tarjeta y notas.
+
+- El **método de pago** mezcla dos cosas: *con qué pagué* (débito o crédito) y *de qué dinero sale* (el aguinaldo). Una compra con tarjeta pagada con el aguinaldo solo se distingue por la columna de tarjeta usada.
+- Las columnas de **dueño** y de **tarjeta pagada** casi no las uso.
+- En las **notas** marco el estado de la transacción: *en tránsito*, fecha que no se ve en el comprobante, o dudas como *¿va a meses?*
+- Algunas filas quedan **sin categoría**, y *Others* junta muchos gastos.
+
+#### Tarjetas de crédito
+
 Normalmente hago mis pagos con tarjetas de crédito, ya que me dan cashback y otros beneficios. Me gustaría profundizar en mis revisiones semanales y en cómo llevar mejor mi control.
+
+Hoy lo llevo así:
+
+- **Compra de contado con tarjeta:** va a *Budget track* como cualquier gasto, con método de pago crédito.
+- **Compra a meses sin intereses:** va a la hoja de la tarjeta, con el total, la parcialidad, los meses y cuántos faltan. En el presupuesto hay una categoría para las tarjetas.
+- **Cashback:** no lo registro en el Excel. Lo junto y lo uso después en compras muy altas o que no tenía contempladas.
+- **Fecha de corte y fecha límite:** la hoja tiene columnas para ellas, pero están vacías.
+
+```mermaid title="Cómo entra hoy una compra con tarjeta"
+flowchart TD
+  A[Compra con tarjeta] --> B{¿A meses?}
+  B -- No --> C[Budget track<br/>método: crédito]
+  B -- Sí --> D[Hoja de la tarjeta<br/>parcialidad, meses, faltan]
+  B -- No sé aún --> E[Budget track<br/>nota: ¿va a meses?]
+  E -.->|si después la paso a meses| D
+  D --> F[Cada mes: parcialidad<br/>en el presupuesto]
+```
+
+**Dónde se rompe.** Cuando decido después que una compra va a meses, puede quedar en las dos hojas: como gasto completo en *Budget track* y como parcialidades en la hoja de la tarjeta. Encontré al menos una compra así, contada dos veces. Y como no anoto la fecha de corte, no tengo un punto fijo contra el cual cuadrar el saldo de la tarjeta con el banco.
+
+#### Propuesta: presupuesto con cortes
+
+Mi problema es que cada compra con tarjeta vive en dos fechas: cuando compro y cuando la pago en el corte. Revisé cuatro formas de manejarlo:
+
+
+| Forma                    | Cómo funciona                                                                                | Lo malo                                                |
+| ------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Apartar al comprar       | El presupuesto va por fecha de compra, y cada compra con tarjeta aparta su pago en una bolsa | Tengo que saber cuánto debo de contado en cada tarjeta |
+| El corte como mes        | El mes va de corte a corte, no del 1 al 30                                                   | Con varias tarjetas, cada una tiene su propio mes      |
+| Presupuestar lo que pago | El mes es lo que pago ese mes: tarjetas, efectivo y meses                                    | Me entero de que me pasé hasta el corte                |
+| Dos vistas               | Categorías por fecha de compra y flujo de caja por fecha de pago                             | Es más trabajo mantener las dos                        |
+
+
+Me quedo con **apartar al comprar**, porque lo que me interesa es saber en el momento si voy cumpliendo con el presupuesto. Cada compra le resta a su categoría y suma lo mismo a la bolsa de pago de tarjetas; cuando llega el corte, el dinero ya está apartado. El pago de la tarjeta es una transferencia, no un gasto.
+
+```mermaid title="Ciclo de una compra con tarjeta"
+flowchart TD
+  A[Compra con tarjeta] --> B{¿Es a meses?}
+  B -- No --> C[Budget track<br/>resta a su categoría]
+  C --> D[Aparto el monto en<br/>la bolsa de pago de tarjetas]
+  B -- Sí --> E[Solo en la hoja de la tarjeta]
+  E --> F[Cada mes: parcialidad<br/>en la categoría de tarjetas]
+  D --> G[Corte]
+  F --> G
+  G --> H{¿Contado del ciclo + parcialidades<br/>= estado de cuenta?}
+  H -- No --> I[Busco lo que falta o sobra]
+  I --> H
+  H -- Sí --> J[Pago la tarjeta<br/>con lo apartado]
+```
+
+Tres reglas:
+
+1. **Cada compra vive en un solo lugar.** Si es de contado, va a *Budget track*. Si es a meses, va solo a la hoja de la tarjeta y llega al presupuesto como parcialidad. La pregunta "¿es a meses?" va en la captura, antes de escribir la fila, para no contarla dos veces.
+2. **El corte es mi punto de cuadre.** Lleno la fecha de corte y la fecha límite de cada tarjeta, y en cada corte comparo lo capturado contra el estado de cuenta.
+3. **El cashback es una bolsa.** No necesito modelar toda la tarjeta: cuando el estado de cuenta muestra el cashback abonado, lo anoto como entrada a la bolsa *Cashback*. Cuando hago una compra grande o no contemplada, decido si sale de ahí, igual que con las bolsas del aguinaldo.
+
+#### Categorías
+
+No cambio mis categorías seguido. Dependen del presupuesto del mes: si ese mes hay un gasto especial, agrego o modifico una fila en *Expenses* y esa fila es la categoría. Por ejemplo, el mes del aguinaldo agregué ropa para cada persona de la casa.
+
+```mermaid title="Cómo nace una categoría"
+flowchart TD
+  A[Armo el presupuesto del mes] --> B{¿Hay un gasto especial<br/>este mes?}
+  B -- Sí --> C[Agrego o modifico<br/>una fila en Expenses]
+  B -- No --> D[Uso las categorías<br/>del mes anterior]
+  C --> E[La captura usa esa categoría]
+  D --> E
+  E --> F[Cierre: esperado contra real]
+```
+
+Algunas categorías llevan a la persona en el nombre (ropa, gimnasio), aunque *Budget track* ya tiene una columna de dueño.
+
+#### Propuesta: marcar lo planeado y lo imprevisto
+
+Hoy, cuando algo no estaba contemplado, lo meto en *Others* o modifico el presupuesto como si lo esperara. Así pierdo la evidencia, y en el futuro quiero analizar mis imprevistos. Por eso, "imprevisto" no puede ser una categoría: tiene que quedar marcado en la transacción.
+
+
+| Columna   | Pregunta que responde              | Valores                               |
+| --------- | ---------------------------------- | ------------------------------------- |
+| Categoría | ¿Qué tipo de gasto es?             | Despensa, Casa, Salud…                |
+| Planeado  | ¿Estaba en mi presupuesto del mes? | Planeado o Imprevisto                 |
+| Bolsa     | ¿De qué dinero salió?              | Mes, Aguinaldo, Cashback, Imprevistos |
+
+
+Por ejemplo, una consulta médica que no esperaba queda como *Salud*, *Imprevisto*, pagada con la bolsa *Cashback*.
+
+Tres reglas:
+
+1. **No sobrescribo el presupuesto original.** En *Expenses* tengo tres columnas: original (lo que planeé al inicio del mes y ya no se toca), ajuste y real. El sobregasto en una categoría planeada sale solo de comparar original contra real.
+2. **Marco el imprevisto en la captura o, a más tardar, en la revisión semanal.** La regla: si no tenía línea en el presupuesto del mes, es imprevisto.
+3. **Uso los mismos valores todos los meses.** Como copio un archivo nuevo cada mes, uso listas desplegables para que *Imprevisto* se escriba siempre igual y pueda juntar los meses después.
+
+Con eso podré analizar:
+
+- qué porcentaje de mi gasto del mes fue imprevisto y si va bajando;
+- qué imprevistos se repiten: si algo sale imprevisto tres meses seguidos, ya no es imprevisto y debe entrar al presupuesto;
+- qué bolsa cubre mis imprevistos y si el cashback alcanza;
+- qué tan bueno es mi presupuesto, comparando original contra real por categoría.
+
+#### Preguntas abiertas
+
+- [ ] Cuando pago la tarjeta, ¿cómo lo registro? ¿Para qué es la columna de tarjeta pagada?
+
+- Realmente todo mi efectivo se va al pago de la tarjeta, ya que solo pago con tarjeta de crédito, pero cuando salen los cortes me pongo a pagar lo que gasté. Lo que hago es trackearlo como si fuera una, ya que en su momento solo me interesaba revisar que "ando cumpliendo con el presupuesto".
+
+- [ ] Una compra de contado con tarjeta, ¿cuenta en el mes en que compro o en el que pago?
+
+- En el mes, lo único para lo que uso efectivo es para pagar la limpieza, la terapia y el deporte de mi hijo, mi seguro y el mantenimiento de mi casa.
+
+- [ ] ¿Qué entra en la categoría de tarjetas: las parcialidades, las comisiones o el pago completo?
+
+- El pago completo de todas mis parcialidades de ese mes.
+
+- [ ] ¿Cuándo decido si una compra va a meses, y cómo evito que quede en las dos hojas?
+
+- Lo decido antes de hacer la compra, pero esos meses los meto como diferidos. El detalle es que, como paso los screenshots, lo más seguro es que primero la agarre en mi tabla.
+
+- [ ] ¿El cashback debería ser una bolsa más, como las del aguinaldo?
+
+- No estoy seguro. ¿Cómo sería eso y cómo lo sacaríamos? Sí podríamos hacer una bolsa diferente, pero tendríamos que meter todas las características de una tarjeta de crédito.
+
+- [ ] ¿La persona va en la categoría o en la columna de dueño?
+
+- Son dos cosas diferentes: la categoría es qué tipo de compra es y el dueño es a quién le pertenece esa tarjeta, ya que antes mis finanzas con mi esposa
+
+- [ ] ¿Qué pasa con *Others* en el cierre: lo reviso o se queda así?
+
+- Depende del cierre: reviso si entra en alguna categoría o modifico mi budget y lo agrego como si fuera algo que esperaba. No sé si es correcto para trackear compras no esperadas.
+
+- [ ] Cada mes, ¿copio el archivo o sigo en el mismo?
+
+- Copio otro archivo y lo modifico. En Drive tengo carpetas divididas por años y, dentro, por meses.
+
+- [ ] ¿Cómo manejar mi presupuesto con base en los cierres de mis tarjetas de crédito?
+
+- Aquí me gustaría escuchar propuestas de la IA: qué tipo de soluciones se han hecho para este tipo de casos.
 
 ### Del Excel a la app
 
