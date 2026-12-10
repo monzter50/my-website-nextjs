@@ -1,0 +1,244 @@
+---
+title: "Cómo se vería mi Excel"
+date: "2026-12-10"
+excerpt: "El proceso de mis notas de finanzas llevado a un Excel: qué hojas tendría, cómo se conectan, qué columnas lleva cada una y qué se calcula solo."
+topic: "Finanzas"
+tags: ["finanzas", "procesos", "diagramas", "excel"]
+published: true
+locale: "es-MX"
+---
+Esta nota lleva al Excel lo que dibujé en [Mis procesos de finanzas en diagramas](/es-MX/notes/procesos-finanzas-en-diagramas). La idea es probarlo un periodo completo, del 15 al 15, antes de pasarlo a la app. Sigo con el desfase de un periodo: el ingreso del 15 paga el gasto del periodo anterior.
+
+Los montos de los ejemplos son inventados.
+
+### El diagrama general
+
+Las hojas se agrupan en cuatro pasos: paso 1, planear; paso 2, registrar; paso 3, cuadrar, y paso 4, ver el resultado.
+
+```mermaid title="Las hojas y cómo se conectan"
+flowchart LR
+  subgraph P1["Paso 1: Planear"]
+    LT[Línea de tiempo]
+    IN[Ingresos]
+    PR[Presupuesto<br/>estimado, deseado y original]
+    BO[Bolsas]
+  end
+  subgraph P2["Paso 2: Registrar"]
+    TR[Transacciones]
+    MS[Compras a meses]
+  end
+  subgraph P3["Paso 3: Cuadrar"]
+    CU[Cuentas]
+    CO[Cortes]
+  end
+  subgraph P4["Paso 4: Resultado"]
+    RE[Resumen del periodo]
+  end
+  LT -->|eventos del periodo| PR
+  IN -->|ingreso esperado| PR
+  PR -->|categorías| TR
+  BO -->|de qué dinero sale| TR
+  CU -->|con qué cuenta| TR
+  CU -->|fechas de corte| CO
+  TR -->|contado del ciclo| CO
+  MS -->|parcialidades| CO
+  TR -->|real por categoría| PR
+  CO -->|por pagar| RE
+  TR -->|comprometido| RE
+  PR -->|estimado, deseado y real| RE
+  RE -->|real de periodos anteriores| PR
+  IN -->|siguiente ingreso| RE
+```
+
+| Paso | Hoja | Hoy se llama | Qué cambia |
+| --- | --- | --- | --- |
+| 1 | Línea de tiempo | Línea de tiempo | Igual |
+| 1 | Ingresos | Income | Agrega la fecha y lo real |
+| 1 | Presupuesto | Expenses | Estimado, deseado, original, ajuste, real y diferencia |
+| 1 | Bolsas | Plan Aguinaldo | Todas las bolsas, no solo el aguinaldo |
+| 2 | Transacciones | Budget track | Agrega cuenta, planeado, bolsa y estado |
+| 2 | Compras a meses | La hoja de la tarjeta | Una sola hoja para todas las tarjetas |
+| 3 | Cuentas | No existe | Nueva: cada cuenta con su dueño y sus fechas |
+| 3 | Cortes | No existe | Nueva: un renglón por corte de cada tarjeta |
+| 4 | Resumen del periodo | Flujo de caja | Agrega por pagar, comprometido y la regla de control |
+
+### Cómo se relacionan
+
+Cada transacción apunta a una cuenta, una categoría y una bolsa. Este mismo modelo me sirve después para la app.
+
+```mermaid title="Relaciones entre las hojas"
+erDiagram
+  CUENTA ||--o{ TRANSACCION : "se paga con"
+  CATEGORIA ||--o{ TRANSACCION : "clasifica"
+  BOLSA ||--o{ TRANSACCION : "sale de"
+  CUENTA ||--o{ CORTE : "tiene"
+  CORTE ||--o{ TRANSACCION : "cuadra"
+  CUENTA ||--o{ COMPRA_A_MESES : "financia"
+  CATEGORIA ||--o{ COMPRA_A_MESES : "clasifica"
+  CORTE }o--o{ COMPRA_A_MESES : "cobra una parcialidad"
+  CUENTA {
+    string nombre
+    string tipo
+    string dueno
+    int dia_corte
+    int dia_limite
+  }
+  TRANSACCION {
+    date fecha
+    string concepto
+    float monto
+    string planeado
+    string estado
+  }
+  CORTE {
+    date fecha_corte
+    date fecha_limite
+    float estado_de_cuenta
+    float cashback
+  }
+  COMPRA_A_MESES {
+    date fecha
+    float total
+    int meses
+    int faltan
+  }
+```
+
+### Las hojas, una por una
+
+#### Cuentas
+
+| Cuenta | Tipo | Dueño | Día de corte | Día límite | Cashback |
+| --- | --- | --- | --- | --- | --- |
+| Débito | Débito | Yo | — | — | — |
+| Tarjeta principal | Crédito | Yo | 18 | 8 | Sí |
+| Tarjeta 2 | Crédito | Por definir | Por definir | Por definir | Por definir |
+| Tarjeta 3 | Crédito | Por definir | Por definir | Por definir | Por definir |
+
+Es la única hoja que casi no cambia. Las demás toman de aquí la lista de cuentas y las fechas.
+
+#### Transacciones
+
+| Fecha | Concepto | Comercio | Categoría | Monto | Cuenta | Planeado | Bolsa | Estado | Notas |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20/01 | Súper de la semana | Supermercado | Despensa | 850 | Tarjeta principal | Planeado | Mes | Aplicada | |
+| 25/01 | Consulta | Consultorio | Salud | 600 | Tarjeta principal | Imprevisto | Cashback | En tránsito | |
+| 28/01 | Limpieza | — | Cocina y limpieza | 400 | Débito | Planeado | Mes | Pagada | |
+
+- **Categoría, cuenta, bolsa, planeado y estado** son listas desplegables, para que se escriban igual todos los meses.
+- **Método de pago y dueño** ya no se capturan: salen de la cuenta.
+- Una compra a meses **no** va aquí; va a *Compras a meses*.
+
+#### Compras a meses
+
+| Fecha | Producto | Cuenta | Categoría | Total | Meses | Parcialidad | Primer corte | Faltan | Saldo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 22/01 | Mueble | Tarjeta principal | Casa | 3,000 | 3 | 1,000 | 18/02 | 3 | 3,000 |
+
+- **Parcialidad** = total entre meses.
+- **Primer corte** sale de la fecha y del día de corte de la cuenta: una compra del 22 de enero en la tarjeta que corta el 18 entra al corte del 18 de febrero.
+- **Faltan** y **saldo** bajan solos con cada corte.
+
+#### Cortes
+
+Un renglón por cada corte de cada tarjeta.
+
+| Cuenta | Corte | Límite | Contado del ciclo | Parcialidades | Esperado | Estado de cuenta | Diferencia | Cashback | Pagado |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Tarjeta principal | 18/01 | 08/02 | 9,500 | 1,200 | 10,700 | 10,700 | 0 | 150 | 05/02 |
+
+- **Contado del ciclo:** suma de *Transacciones* de esa cuenta entre el corte anterior y este (del 19/12 al 18/01).
+- **Parcialidades:** suma de las compras a meses de esa cuenta que cobran en este corte.
+- **Esperado** = contado + parcialidades. **Diferencia** = estado de cuenta − esperado. Si no es cero, busco lo que falta o sobra.
+- **Cashback:** lo copio del estado de cuenta y entra a la bolsa *Cashback*.
+- **Pagado:** la fecha en que pagué. Si está vacío y ya pasó el límite, la celda se pinta de rojo.
+
+#### Presupuesto
+
+Planear no es solo ver lo real. Cada categoría tiene tres números: lo que **estimo** que voy a gastar según mis datos, lo que **deseo** gastar, que es mi meta, y lo que **realmente** gasté.
+
+```mermaid title="Tres números por categoría"
+flowchart LR
+  H[Real de los<br/>periodos anteriores] --> E[Estimado]
+  M[Mis metas] --> D[Deseado]
+  E --> O[Original<br/>lo que me comprometo]
+  D --> O
+  T[Transacciones<br/>del periodo] --> R[Real]
+  O --> C{Comparo}
+  D --> C
+  R --> C
+  C -->|real contra original| P[¿Planeé bien?]
+  C -->|real contra deseado| G[¿Voy hacia mi meta?]
+```
+
+| Categoría | Grupo | Estimado | Deseado | Original | Ajuste | Real | Diferencia | Contra la meta |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Despensa | Fijo | 6,200 | 5,500 | 6,000 | 0 | 5,400 | −600 | −100 |
+| Salud | Variable | 1,200 | 800 | 1,000 | 0 | 1,600 | 600 | 800 |
+
+- **Estimado** se calcula solo: el promedio de lo real en los últimos tres periodos. Es lo que mis datos dicen que voy a gastar.
+- **Deseado** lo escribo yo: es la meta, por ejemplo bajar la despensa. Si el deseado está muy lejos del estimado, la meta no es realista para un solo periodo.
+- **Original** lo lleno el 15, entre el estimado y el deseado, y ya no se toca.
+- **Real** es la suma de *Transacciones* de esa categoría en el periodo, más las parcialidades de *Compras a meses* de esa categoría.
+- **Diferencia** = real − original: qué tan bien planeé.
+- **Contra la meta** = real − deseado: qué tan lejos estoy de lo que quiero.
+
+Lo mismo aplica al total: la validación que hoy tengo en *Expenses* (básicos, ahorro y lujos) es un deseado en porcentajes, y la puedo comparar contra lo real de cada periodo.
+
+#### Bolsas
+
+| Bolsa | Entradas | Salidas | Disponible |
+| --- | --- | --- | --- |
+| Mes | Lo que queda del ingreso del 15 después de *Por pagar* | Transacciones con bolsa *Mes* | Entradas − salidas |
+| Aguinaldo | El aguinaldo | Transacciones con bolsa *Aguinaldo* | Entradas − salidas |
+| Cashback | El cashback de la hoja *Cortes* | Transacciones con bolsa *Cashback* | Entradas − salidas |
+| Imprevistos | Lo que aparto al armar el presupuesto | Transacciones con bolsa *Imprevistos* | Entradas − salidas |
+
+El plan del aguinaldo, con su reparto en porcentajes, puede quedarse como una tabla debajo de su bolsa.
+
+#### Resumen del periodo
+
+| Concepto | Cómo se calcula |
+| --- | --- |
+| Ingreso del 15 | De *Ingresos* |
+| Por pagar | El *esperado* del último corte de cada tarjeta, todavía sin fecha de pago |
+| Comprometido | Compras con tarjeta después del último corte de cada una, más las parcialidades del siguiente corte |
+| Siguiente ingreso | El ingreso esperado del siguiente 15 |
+| Regla de control | Comprometido ≤ siguiente ingreso − gastos con débito; verde si se cumple, rojo si no |
+| Imprevistos | Suma de transacciones marcadas *Imprevisto*, y su porcentaje del gasto |
+| Original contra real | Totales de *Presupuesto*: ¿planeé bien? |
+| Deseado contra real | Totales de *Presupuesto* y la validación de básicos, ahorro y lujos: ¿voy hacia mi meta? |
+
+### Cómo se usa en el periodo
+
+```mermaid title="Qué hoja toco y cuándo"
+flowchart TD
+  A[Día 15] --> B[Cierro el periodo:<br/>Resumen y Presupuesto]
+  B --> C[Copio el archivo<br/>para el nuevo periodo]
+  C --> D[Lleno Ingresos y el Presupuesto:<br/>estimado, deseado y original]
+  D --> E[Diario: Transacciones<br/>o Compras a meses]
+  E --> F[Cada semana: estados<br/>y regla de control]
+  F --> E
+  E --> G[Día 18: renglón en Cortes<br/>y cuadre]
+  G --> H[Antes del 8: pago<br/>y fecha en Cortes]
+  H --> E
+  F --> A
+```
+
+| Cuándo | Hoja | Qué hago |
+| --- | --- | --- |
+| Día 15 | Resumen del periodo, Presupuesto | Cierro el periodo y anoto qué salió distinto |
+| Día 15 | Ingresos, Presupuesto, Bolsas | Copio el archivo, reviso el estimado, ajusto el deseado, lleno el original y las entradas de las bolsas |
+| Diario | Transacciones o Compras a meses | Capturo con cuenta, categoría, planeado y bolsa |
+| Cada semana | Transacciones, Resumen del periodo | Actualizo estados y reviso la regla de control |
+| Día 18 | Cortes | Agrego el renglón del corte, cuadro y anoto el cashback |
+| Antes del 8 | Cortes | Pago y anoto la fecha |
+
+### Para probarlo
+
+- [ ] Crear una copia del Excel actual para probar sin romper el de este periodo.
+- [ ] Agregar las hojas *Cuentas* y *Cortes*.
+- [ ] Agregar a *Budget track* las columnas cuenta, planeado, bolsa y estado, con listas desplegables.
+- [ ] Juntar la hoja de la tarjeta en *Compras a meses* con la columna cuenta.
+- [ ] Agregar a *Expenses* las columnas estimado y deseado, y separar el original del ajuste.
+- [ ] Usarlo un periodo completo, del 15 al 15, y anotar qué me estorbó.
