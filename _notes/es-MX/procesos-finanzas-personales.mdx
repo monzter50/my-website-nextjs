@@ -158,13 +158,15 @@ Mi problema es que cada compra con tarjeta vive en dos fechas: cuando compro y c
 | Dos vistas               | Categorías por fecha de compra y flujo de caja por fecha de pago                             | Es más trabajo mantener las dos                        |
 
 
-Me quedo con **apartar al comprar**, porque lo que me interesa es saber en el momento si voy cumpliendo con el presupuesto. Cada compra le resta a su categoría y suma lo mismo a la bolsa de pago de tarjetas; cuando llega el corte, el dinero ya está apartado. El pago de la tarjeta es una transferencia, no un gasto.
+Me quedo con **apartar al comprar**, porque lo que me interesa es saber en el momento si voy cumpliendo con el presupuesto. Cada compra le resta a su categoría y suma lo mismo a lo *comprometido* de esa tarjeta, que es lo que ya le debo al siguiente ingreso. El pago de la tarjeta es una transferencia, no un gasto.
+
+Al dibujarlo con mis fechas me di cuenta de que el dinero no está apartado cuando compro: mi periodo va del 15 al 15, la tarjeta principal corta el 18 y se paga antes del 8, así que **el ingreso de un periodo paga el gasto del periodo anterior**. Lo que sí separo es *Por pagar*: el monto del corte, del ingreso del 15. Lo explico con diagramas en [El desfase de un periodo](/es-MX/notes/procesos-finanzas-en-diagramas#el-desfase-de-un-periodo).
 
 ```mermaid title="Ciclo de una compra con tarjeta"
 flowchart TD
   A[Compra con tarjeta] --> B{¿Es a meses?}
   B -- No --> C[Budget track<br/>resta a su categoría]
-  C --> D[Aparto el monto en<br/>la bolsa de pago de tarjetas]
+  C --> D[Suma a lo comprometido<br/>de esa tarjeta]
   B -- Sí --> E[Solo en la hoja de la tarjeta]
   E --> F[Cada mes: parcialidad<br/>en la categoría de tarjetas]
   D --> G[Corte]
@@ -172,7 +174,7 @@ flowchart TD
   G --> H{¿Contado del ciclo + parcialidades<br/>= estado de cuenta?}
   H -- No --> I[Busco lo que falta o sobra]
   I --> H
-  H -- Sí --> J[Pago la tarjeta<br/>con lo apartado]
+  H -- Sí --> J[Pago la tarjeta con Por pagar<br/>del ingreso del 15]
 ```
 
 Tres reglas:
@@ -263,6 +265,8 @@ Con eso podré analizar:
 - Aquí me gustaría escuchar propuestas de la IA: qué tipo de soluciones se han hecho para este tipo de casos.
 
 ### Del Excel a la app
+
+Dibujé cómo se vería todo el proceso propuesto en [Mis procesos de finanzas en diagramas](/es-MX/notes/procesos-finanzas-en-diagramas).
 
 Me gustaría dejar de usar Excel para aprovechar mis habilidades como desarrollador de software, pero hasta ahorita no he sentido la necesidad de hacerlo. Eso es lo que quiero cambiar: sentir la necesidad de usar mi aplicación. Aun así, no quiero migrar todo de golpe. La idea es mover un proceso a la vez y usar el Excel como respaldo mientras confío en la app.
 
