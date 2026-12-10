@@ -69,7 +69,8 @@ export default async function Note({ params }: Props) {
     copied: dictionary.posts.copied,
     callout: dictionary.posts.callout,
     diagram: dictionary.posts.diagram,
-    diagramError: dictionary.posts.diagramError });
+    diagramError: dictionary.posts.diagramError,
+    diagramViewer: dictionary.posts.diagramViewer });
 
   const breadcrumbItems = [
     { label: dictionary.nav.notes,

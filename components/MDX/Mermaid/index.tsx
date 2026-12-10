@@ -1,8 +1,12 @@
 "use client";
+import { Maximize2 } from "lucide-react";
 import { useTheme } from "next-themes";
 import React, { useEffect, useId, useState } from "react";
 
+import { Button } from "@components/ui/button";
 import { cn } from "@lib/utils";
+
+import MermaidViewer, { DiagramViewerLabels } from "./MermaidViewer";
 
 export interface MermaidProps {
   chart: string
@@ -10,6 +14,7 @@ export interface MermaidProps {
   /** Accessible name when there's no title. */
   label: string
   errorLabel: string
+  viewerLabels: DiagramViewerLabels
   className?: string
 }
 
@@ -65,11 +70,12 @@ function themeVariables() {
  * have a diagram; until it loads, and if the chart has a syntax error, the
  * source is shown instead so nothing is lost.
  */
-export default function Mermaid({ chart, title, label, errorLabel, className }: MermaidProps) {
+export default function Mermaid({ chart, title, label, errorLabel, viewerLabels, className }: MermaidProps) {
   const { resolvedTheme } = useTheme();
   const id = `mermaid-${useId().replace(/[^\w-]/g, "")}`;
   const [ svg, setSvg ] = useState<string | null>(null);
   const [ failed, setFailed ] = useState(false);
+  const [ expanded, setExpanded ] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -104,14 +110,30 @@ export default function Mermaid({ chart, title, label, errorLabel, className }: 
     <figure className={cn("my-8", className)}>
       {svg && !failed
         ? (
-          <div
-            role="img"
-            aria-label={title ?? label}
-            className="flex justify-center overflow-x-auto rounded-lg border border-border bg-card p-4 [&_svg]:h-auto [&_svg]:max-w-full [&_.lineWrapper_line]:!stroke-[hsl(var(--muted-foreground))]"
-            // The timeline axis is stroked with cScaleLabel0 (the label colour), hence the override above.
-            // Mermaid output, sanitized by its own DOMPurify pass (securityLevel "strict").
-            dangerouslySetInnerHTML={{ __html: svg }}
-          />
+          <div className="relative">
+            <div
+              role="img"
+              aria-label={title ?? label}
+              className="flex justify-center overflow-x-auto rounded-lg border border-border bg-card p-4 [&_svg]:h-auto [&_svg]:max-w-full [&_.lineWrapper_line]:!stroke-[hsl(var(--muted-foreground))]"
+              // The timeline axis is stroked with cScaleLabel0 (the label colour), hence the override above.
+              // Mermaid output, sanitized by its own DOMPurify pass (securityLevel "strict").
+              dangerouslySetInnerHTML={{ __html: svg }}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label={viewerLabels.open}
+              title={viewerLabels.open}
+              onClick={() => setExpanded(true)}
+              className="absolute right-2 top-2 h-8 w-8 bg-card/90 print:hidden"
+            >
+              <Maximize2 aria-hidden="true" />
+            </Button>
+            {expanded && (
+              <MermaidViewer svg={svg} title={title ?? label} labels={viewerLabels} onClose={() => setExpanded(false)} />
+            )}
+          </div>
         )
         : (
           <div className="rounded-lg border border-border bg-card">

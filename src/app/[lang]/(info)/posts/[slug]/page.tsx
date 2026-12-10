@@ -85,7 +85,8 @@ export default async function Post({ params }: Props) {
     copied: t.copied,
     callout: t.callout,
     diagram: t.diagram,
-    diagramError: t.diagramError });
+    diagramError: t.diagramError,
+    diagramViewer: t.diagramViewer });
 
   const kicker = meta.category ?? t.article;
   const tags = Array.isArray(meta.tags) ? meta.tags : [];

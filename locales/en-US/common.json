@@ -23,6 +23,13 @@
         "credit": "Credit",
         "diagram": "Diagram",
         "diagramError": "Couldn't draw this diagram; showing its source.",
+        "diagramViewer": {
+            "open": "Expand diagram",
+            "close": "Close",
+            "zoomIn": "Zoom in",
+            "zoomOut": "Zoom out",
+            "reset": "Fit to screen"
+        },
         "callout": {
             "info": "Note",
             "tip": "Tip",

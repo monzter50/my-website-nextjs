@@ -9,6 +9,7 @@ import { cn } from "@lib/utils";
 import Callout, { CalloutProps, CalloutType } from "../Callout";
 import CopyButton from "../CopyButton";
 import Mermaid, { MermaidProps } from "../Mermaid";
+import { DiagramViewerLabels } from "../Mermaid/MermaidViewer";
 
 /** Localized strings the post body needs; MDX content has no access to the dictionary. */
 export interface MDXLabels {
@@ -17,6 +18,7 @@ export interface MDXLabels {
   callout: Record<CalloutType, string>
   diagram: string
   diagramError: string
+  diagramViewer: DiagramViewerLabels
 }
 
 type HeadingTag = "h2" | "h3" | "h4" | "h5" | "h6";
@@ -184,7 +186,7 @@ export function createMDXComponents(labels: MDXLabels): MDXComponentMap {
     ),
     // ```mermaid fences become <Mermaid> in lib/remark-mermaid.ts.
     Mermaid: (props: Pick<MermaidProps, "chart" | "title">) => (
-      <Mermaid label={labels.diagram} errorLabel={labels.diagramError} {...props} />
+      <Mermaid label={labels.diagram} errorLabel={labels.diagramError} viewerLabels={labels.diagramViewer} {...props} />
     )
   };
 }
