@@ -43,6 +43,8 @@ flowchart TD
   E -- Sí --> G[Presupuesto listo]
 ```
 
+Para planear no basta con ver lo real. Cada categoría tiene tres números: lo que **estimo** gastar según mis periodos anteriores, lo que **deseo** gastar, que es mi meta, y lo que **realmente** gasto. Lo dibujé en [Cómo se vería mi Excel](/es-MX/notes/como-se-veria-mi-excel#presupuesto).
+
 ### 2. Capturar transacciones (diario)
 
 El objetivo es que cada gasto o ingreso quede registrado **el mismo día**, con su cuenta y su categoría, para que los datos dejen de parecer un estimado.
@@ -215,7 +217,7 @@ Por ejemplo, una consulta médica que no esperaba queda como *Salud*, *Imprevist
 
 Tres reglas:
 
-1. **No sobrescribo el presupuesto original.** En *Expenses* tengo tres columnas: original (lo que planeé al inicio del mes y ya no se toca), ajuste y real. El sobregasto en una categoría planeada sale solo de comparar original contra real.
+1. **No sobrescribo el presupuesto original.** En *Expenses* cada categoría tiene: estimado (lo que mis datos dicen que voy a gastar, el promedio de los últimos periodos), deseado (mi meta), original (lo que me comprometo al inicio del periodo, entre el estimado y el deseado, y ya no se toca), ajuste y real. El sobregasto sale solo de comparar original contra real, y qué tan lejos estoy de mi meta, de comparar deseado contra real.
 2. **Marco el imprevisto en la captura o, a más tardar, en la revisión semanal.** La regla: si no tenía línea en el presupuesto del mes, es imprevisto.
 3. **Uso los mismos valores todos los meses.** Como copio un archivo nuevo cada mes, uso listas desplegables para que *Imprevisto* se escriba siempre igual y pueda juntar los meses después.
 
@@ -224,7 +226,8 @@ Con eso podré analizar:
 - qué porcentaje de mi gasto del mes fue imprevisto y si va bajando;
 - qué imprevistos se repiten: si algo sale imprevisto tres meses seguidos, ya no es imprevisto y debe entrar al presupuesto;
 - qué bolsa cubre mis imprevistos y si el cashback alcanza;
-- qué tan bueno es mi presupuesto, comparando original contra real por categoría.
+- qué tan bueno es mi presupuesto, comparando original contra real por categoría;
+- si voy hacia mis metas, comparando deseado contra real.
 
 #### Preguntas abiertas
 
