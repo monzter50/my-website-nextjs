@@ -59,6 +59,13 @@ export interface Dictionary {
     copied?: string
     diagram?: string
     diagramError?: string
+    diagramViewer?: {
+      open?: string
+      close?: string
+      zoomIn?: string
+      zoomOut?: string
+      reset?: string
+    }
     callout?: {
       info?: string
       tip?: string

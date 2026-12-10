@@ -23,6 +23,13 @@
         "credit": "Crédito",
         "diagram": "Diagrama",
         "diagramError": "No se pudo dibujar el diagrama; se muestra su código.",
+        "diagramViewer": {
+            "open": "Ampliar diagrama",
+            "close": "Cerrar",
+            "zoomIn": "Acercar",
+            "zoomOut": "Alejar",
+            "reset": "Ajustar a la pantalla"
+        },
         "callout": {
             "info": "Nota",
             "tip": "Consejo",
