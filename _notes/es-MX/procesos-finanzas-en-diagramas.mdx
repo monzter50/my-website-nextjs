@@ -1,0 +1,242 @@
+---
+title: "Mis procesos de finanzas en diagramas"
+date: "2026-12-08"
+excerpt: "Cómo se vería mi proceso propuesto, de la planeación al cierre, dibujado en diagramas y tablas antes de llevarlo a la app."
+topic: "Finanzas"
+tags: ["finanzas", "procesos", "diagramas"]
+published: true
+locale: "es-MX"
+---
+Esta nota dibuja lo que escribí en [Mis procesos de finanzas personales](/es-MX/notes/procesos-finanzas-personales): cómo se vería mi proceso con las propuestas de presupuesto con cortes y de marcar lo planeado y lo imprevisto. Todavía es una propuesta; la idea es verla completa antes de cambiar el Excel o escribir código.
+
+### El mapa completo
+
+Al describir mi Excel salieron dos procesos que no tenía en el mapa: el plan del año y los ingresos extraordinarios. Y el corte de cada tarjeta se vuelve un punto de cuadre aparte de la revisión semanal.
+
+```mermaid title="Mis procesos, de la planeación al cierre"
+flowchart TD
+  Y[Plan del año<br/>línea de tiempo] --> P[Presupuesto mensual]
+  X[Ingresos extraordinarios<br/>aguinaldo, bonos] --> B[Bolsas]
+  P --> C[Captura diaria]
+  B --> C
+  C --> R[Revisión semanal]
+  R -->|ajustes| C
+  C --> K[Corte de cada tarjeta]
+  K --> G[Pago de la tarjeta]
+  R --> M[Cierre de mes]
+  G --> M
+  M -->|aprendizajes| P
+  M -->|eventos nuevos| Y
+```
+
+| Proceso | Cuándo | Entrada | Salida |
+| --- | --- | --- | --- |
+| Plan del año | Una vez al año, y cuando aparece un evento | Cumpleaños, bonos, pagos anuales y bimestrales | Línea de tiempo |
+| Ingresos extraordinarios | Cuando llega el aguinaldo o un bono | El ingreso y lo que quiero lograr con él | Bolsas con su plan |
+| Presupuesto mensual | El día 15, al iniciar el periodo | Ingresos esperados, línea de tiempo, cierre anterior | Presupuesto original por categoría |
+| Captura | Diario | Comprobante o screenshot | Transacción con categoría, planeado y bolsa |
+| Revisión semanal | Un día fijo a la semana | Lo capturado y los movimientos del banco | Correcciones e imprevistos marcados |
+| Corte de tarjeta | El 18 la principal; cada tarjeta en su fecha | Estado de cuenta | Saldo cuadrado y monto a pagar |
+| Pago de tarjeta | Antes del 8 la principal; cada tarjeta en su fecha límite | *Por pagar*, separado del ingreso del 15 | Tarjeta pagada, sin intereses |
+| Cierre de mes | El día 15, al terminar el periodo | Todo lo anterior | Original contra real y aprendizajes |
+
+### Mis cuentas
+
+Antes usaba una sola tarjeta, la que más beneficios me da. Ahora, según el lugar, uso tres, y cada una tiene su propio ciclo. Por eso cada tarjeta es una cuenta con sus fechas, y cada transacción dice de qué cuenta salió.
+
+| Cuenta | Tipo | Corte | Límite de pago | Para qué la uso |
+| --- | --- | --- | --- | --- |
+| Débito | Débito | — | — | Recibe la nómina; de ahí salen los pagos de las tarjetas y lo que no puedo pagar con tarjeta |
+| Tarjeta principal | Crédito | Día 18 | Día 8 del mes siguiente | La mayoría de mis compras |
+| Tarjeta 2 | Crédito | Por definir | Por definir | Según el lugar |
+| Tarjeta 3 | Crédito | Por definir | Por definir | Según el lugar |
+
+Cada cuenta guarda su nombre, tipo, dueño, día de corte, día límite de pago y, si es tarjeta, cómo da el cashback.
+
+### Un mes en el calendario
+
+Mi mes va del 15 al 15, pero mi tarjeta principal corta el 18 y su límite de pago es el 8 del mes siguiente. Así se ve un periodo con esas fechas:
+
+```mermaid title="Un periodo, del 15 al 15"
+gantt
+  dateFormat YYYY-MM-DD
+  axisFormat %d
+  section Mes
+  Presupuesto                  :milestone, 2026-01-15, 0d
+  Cierre de mes                :milestone, 2026-02-15, 0d
+  section Ingresos
+  Pago de nómina               :milestone, 2026-01-15, 0d
+  Pago de nómina               :milestone, 2026-01-30, 0d
+  section Revisión
+  Semana 1                     :milestone, 2026-01-22, 0d
+  Semana 2                     :milestone, 2026-01-29, 0d
+  Semana 3                     :milestone, 2026-02-05, 0d
+  Semana 4                     :milestone, 2026-02-12, 0d
+  section Tarjeta principal
+  Ciclo que pago este periodo  :a1, 2025-12-19, 2026-01-18
+  Corte                        :milestone, 2026-01-18, 0d
+  Plazo para pagar             :a2, 2026-01-18, 2026-02-08
+  Pago                         :milestone, 2026-02-08, 0d
+  Ciclo siguiente              :a3, 2026-01-19, 2026-02-15
+```
+
+Lo que me enseña el calendario:
+
+- El corte del 18 de enero junta las compras del 19 de diciembre al 18 de enero, casi todo el periodo anterior. Lo pago antes del 8 de febrero con el ingreso del 15 de enero. **El ingreso de un periodo paga el gasto del periodo anterior.**
+- Las compras del 15 al 18 ya son del periodo nuevo, pero entran al corte anterior. Para cuadrar uso las fechas del ciclo de la tarjeta, no las del periodo.
+- Cuando tenga las fechas de las otras dos tarjetas, cada una tendrá su propia fila.
+
+### El desfase de un periodo
+
+Lo decidí así por el cashback: pago todo con tarjeta y aprovecho el plazo de pago. Funciona mientras pague el total en cada corte, sin intereses. Pero cambia lo que significa apartar: cuando compro, el dinero para pagar todavía no llega; llega con el siguiente ingreso.
+
+Por eso el pago de tarjetas se divide en dos:
+
+| | Qué es | Cuándo entra | Cuándo sale |
+| --- | --- | --- | --- |
+| Por pagar | El corte que ya cerró | El día del corte, separado del ingreso del 15 | Con el pago, antes de la fecha límite |
+| Comprometido | Las compras del ciclo abierto | Con cada compra con tarjeta | En el siguiente corte pasa a *Por pagar* |
+
+```mermaid title="Qué paga cada ingreso"
+flowchart LR
+  I[Ingreso del 15] --> P[Por pagar<br/>corte del 18]
+  P --> Q[Pago antes del 8]
+  I --> D[Gastos con débito<br/>y ahorro]
+  C[Compras del periodo<br/>con tarjeta] --> K[Comprometido]
+  K -->|siguiente corte| N[Por pagar del<br/>siguiente ingreso]
+```
+
+*Por pagar* es dinero real: está en el débito desde el 15 hasta que pago. *Comprometido* no es dinero, es lo que ya le debo al siguiente ingreso. La regla de control queda así: **lo comprometido en todas mis tarjetas no debe pasar del ingreso esperado del siguiente 15**, menos lo que pago con débito. Lo reviso cada semana; si se acerca, me estoy pasando aunque el banco todavía no me cobre.
+
+Tengo dos caminos:
+
+- **Quedarme con el desfase,** como hoy, pero explícito. Mantengo el cashback y no necesito dinero extra.
+- **Salir del desfase,** como meta a largo plazo. Junto un colchón igual a un periodo de gasto, poco a poco con el cashback o parte del aguinaldo. A partir de ahí, cada ingreso paga el gasto de su propio periodo y lo comprometido sí es dinero guardado. La ventaja: si un mes falta un ingreso, lo que ya gasté está cubierto.
+
+### La captura
+
+Una sola captura decide tres cosas: dónde vive la compra, si estaba planeada y de qué dinero sale.
+
+```mermaid title="Captura de una transacción"
+flowchart TD
+  A[Comprobante o screenshot] --> B{¿Es a meses?}
+  B -- Sí --> C[Hoja de la tarjeta<br/>total, parcialidad, meses]
+  B -- No --> D[Budget track<br/>categoría]
+  D --> E{¿Tenía línea en el<br/>presupuesto del mes?}
+  E -- Sí --> F[Planeado]
+  E -- No --> G[Imprevisto]
+  F --> H{¿De qué dinero sale?}
+  G --> H
+  H --> I[Bolsa: mes, aguinaldo,<br/>cashback o imprevistos]
+  I --> J{¿Con qué cuenta?}
+  J -- Tarjeta --> K[Suma a lo comprometido<br/>de esa tarjeta]
+  J -- Débito --> L[Listo]
+  K --> L
+```
+
+### Cómo quedaría una transacción
+
+| Columna | Hoy | Propuesta |
+| --- | --- | --- |
+| Concepto y comercio | Sí | Igual |
+| Categoría | Sí, a veces vacía o en *Others* | Siempre llena; *Others* solo si no encaja nada |
+| Monto y fecha | Sí | Igual |
+| Método de pago | Débito, crédito o aguinaldo | Solo débito, crédito o efectivo |
+| Cuenta | La tarjeta, a veces | Siempre: débito o cuál de mis tarjetas |
+| Planeado | No existe | Planeado o Imprevisto |
+| Bolsa | Mezclada en método de pago | Mes, Aguinaldo, Cashback o Imprevistos |
+| Dueño | Casi no se usa | Viene de la cuenta: cada cuenta tiene dueño |
+| Estado | En las notas | En tránsito, aplicada o cuadrada |
+| Notas | Estado y dudas | Solo dudas y detalles |
+
+### Tres compras de ejemplo
+
+Así se registran tres casos que hoy me confunden:
+
+| Caso | Dónde vive | Categoría | Planeado | Bolsa | ¿Suma a comprometido? |
+| --- | --- | --- | --- | --- | --- |
+| Despensa con tarjeta | Budget track | Despensa | Planeado | Mes | Sí |
+| Mueble a 3 meses | Hoja de la tarjeta | Casa | Planeado | Mes, una parcialidad al mes | Solo la parcialidad de cada ciclo |
+| Consulta médica que no esperaba | Budget track | Salud | Imprevisto | Cashback | Sí |
+
+### La vida de una transacción
+
+Hoy el estado vive en las notas ("en tránsito", "cargo pendiente"). Como estados claros se verían así:
+
+```mermaid title="Estados de una transacción"
+stateDiagram-v2
+  state "En tránsito" as Transito
+  state "Aplicada" as Aplicada
+  state "Cuadrada en el corte" as Cuadrada
+  state "Pagada" as Pagada
+  [*] --> Transito: la capturo
+  Transito --> Aplicada: aparece en el banco
+  Aplicada --> Cuadrada: coincide con el estado de cuenta
+  Cuadrada --> Pagada: pago la tarjeta
+  Aplicada --> Pagada: si fue con débito
+  Pagada --> [*]
+```
+
+### El corte de una tarjeta
+
+```mermaid title="Cuadre en el corte"
+sequenceDiagram
+  actor Yo
+  participant Excel as Excel (o la app)
+  participant Bolsa as Por pagar
+  participant Banco
+  Banco-->>Yo: Estado de cuenta del corte (el 18 la principal)
+  Yo->>Excel: Sumo compras de contado del ciclo + parcialidades
+  Yo->>Yo: ¿Coincide con el estado de cuenta?
+  alt No coincide
+    Yo->>Excel: Busco lo que falta o sobra y lo corrijo
+  end
+  Yo->>Excel: Anoto el cashback abonado en la bolsa Cashback
+  Yo->>Bolsa: Separo del ingreso del 15 el monto del corte
+  Bolsa->>Banco: Pago la tarjeta antes de la fecha límite
+  Yo->>Excel: Marco las transacciones del ciclo como pagadas
+```
+
+### Las bolsas
+
+Las bolsas responden *de qué dinero sale*. Funcionan igual que las del aguinaldo: tienen entradas, salidas y un disponible.
+
+| Bolsa | Entra | Sale | Si se acaba |
+| --- | --- | --- | --- |
+| Mes | Lo que queda del ingreso del 15 después de *Por pagar* | Gastos con débito y ahorro | Recorto variables |
+| Por pagar | El monto de cada corte, del ingreso del 15 | El pago antes de la fecha límite | Me pasé en el periodo anterior: recorto el comprometido de este |
+| Aguinaldo | El aguinaldo | Lo que planeé con él | Ajusto su plan |
+| Cashback | El cashback abonado en cada corte | Compras grandes o imprevistas | Uso la de imprevistos |
+| Imprevistos | Lo que decida apartar cada mes | Lo que no estaba en el presupuesto | Sale del ahorro y lo anoto |
+
+### El presupuesto contra lo real
+
+El presupuesto original no se toca. Lo que cambia durante el mes va en el ajuste, y la diferencia me dice qué tan bien planeé.
+
+| Columna | Cuándo se llena | Para qué |
+| --- | --- | --- |
+| Original | Al armar el presupuesto | Lo que planeé |
+| Ajuste | Durante el mes, si muevo dinero | Ver cuánto cambié el plan |
+| Real | Sola, sumando las transacciones | Lo que pasó |
+| Diferencia | Sola: real menos original | Dónde planeé mal |
+
+### Lo que podré analizar
+
+| Pregunta | Con qué datos |
+| --- | --- |
+| ¿Qué porcentaje de mi gasto fue imprevisto? | Planeado, por mes |
+| ¿Qué imprevistos se repiten? | Categoría de los imprevistos, varios meses |
+| ¿Me alcanza el cashback? | Entradas y salidas de la bolsa Cashback |
+| ¿Qué tan bueno es mi presupuesto? | Original contra real, por categoría |
+| ¿Cuánto llevo comprometido del siguiente ingreso? | Comprometido de cada tarjeta contra el ingreso esperado |
+| ¿Cuánto debo de meses y hasta cuándo? | Hoja de la tarjeta: parcialidad y meses que faltan |
+| ¿Cuántas transacciones se me olvidan? | Lo que corrijo en la revisión semanal y en el corte |
+
+### Antes de llevarlo a la app
+
+- [ ] Probar las columnas Planeado y Bolsa en el Excel de un mes.
+- [x] Fechas de la tarjeta principal: corte el 18, límite el 8.
+- [ ] Anotar corte y límite de las otras dos tarjetas.
+- [ ] Hacer un cuadre de corte completo con el diagrama de arriba.
+- [ ] Decidir cuánto apartar cada mes para imprevistos.
+- [ ] Decidir si quiero salir del desfase y cómo juntar el colchón.
