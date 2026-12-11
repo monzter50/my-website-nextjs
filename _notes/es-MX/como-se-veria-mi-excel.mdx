@@ -13,25 +13,27 @@ Los montos de los ejemplos son inventados.
 
 ### El diagrama general
 
-Las hojas se agrupan en cuatro pasos: paso 1, planear; paso 2, registrar; paso 3, cuadrar, y paso 4, ver el resultado.
+Las hojas se agrupan en cinco pasos. El paso 0, configurar, se hace una vez y después solo se modifica cuando algo cambia. Los pasos 1 a 4 se repiten cada periodo: planear, registrar, cuadrar y ver el resultado. Cada grupo dice cada cuánto se toca.
 
 ```mermaid title="Las hojas y cómo se conectan"
 flowchart LR
-  subgraph P1["Paso 1: Planear"]
+  subgraph P0["Paso 0: Configurar · una vez"]
     LT[Línea de tiempo]
+    CU[Cuentas]
+  end
+  subgraph P1["Paso 1: Planear · día 15"]
     IN[Ingresos]
     PR[Presupuesto<br/>estimado, deseado y original]
     BO[Bolsas]
   end
-  subgraph P2["Paso 2: Registrar"]
+  subgraph P2["Paso 2: Registrar · diario"]
     TR[Transacciones]
     MS[Compras a meses]
   end
-  subgraph P3["Paso 3: Cuadrar"]
-    CU[Cuentas]
+  subgraph P3["Paso 3: Cuadrar · en cada corte"]
     CO[Cortes]
   end
-  subgraph P4["Paso 4: Resultado"]
+  subgraph P4["Paso 4: Resultado · al cerrar"]
     RE[Resumen del periodo]
   end
   LT -->|eventos del periodo| PR
@@ -50,17 +52,27 @@ flowchart LR
   IN -->|siguiente ingreso| RE
 ```
 
-| Paso | Hoja | Hoy se llama | Qué cambia |
-| --- | --- | --- | --- |
-| 1 | Línea de tiempo | Línea de tiempo | Igual |
-| 1 | Ingresos | Income | Agrega la fecha y lo real |
-| 1 | Presupuesto | Expenses | Estimado, deseado, original, ajuste, real y diferencia |
-| 1 | Bolsas | Plan Aguinaldo | Todas las bolsas, no solo el aguinaldo |
-| 2 | Transacciones | Budget track | Agrega cuenta, planeado, bolsa y estado |
-| 2 | Compras a meses | La hoja de la tarjeta | Una sola hoja para todas las tarjetas |
-| 3 | Cuentas | No existe | Nueva: cada cuenta con su dueño y sus fechas |
-| 3 | Cortes | No existe | Nueva: un renglón por corte de cada tarjeta |
-| 4 | Resumen del periodo | Flujo de caja | Agrega por pagar, comprometido y la regla de control |
+| Paso | Cada cuánto | Hoja | Hoy se llama | Qué cambia |
+| --- | --- | --- | --- | --- |
+| 0 | Una vez; se modifica con un evento nuevo | Línea de tiempo | Línea de tiempo | Igual |
+| 0 | Una vez; se modifica con una tarjeta nueva | Cuentas | No existe | Nueva: cada cuenta con su dueño y sus fechas |
+| 1 | Día 15 | Ingresos | Income | Agrega la fecha y lo real |
+| 1 | Día 15 | Presupuesto | Expenses | Estimado, deseado, original, ajuste, real y diferencia |
+| 1 | Día 15 | Bolsas | Plan Aguinaldo | Todas las bolsas, no solo el aguinaldo |
+| 2 | Diario | Transacciones | Budget track | Agrega cuenta, planeado, bolsa y estado |
+| 2 | Diario | Compras a meses | La hoja de la tarjeta | Una sola hoja para todas las tarjetas |
+| 3 | En el corte de cada tarjeta | Cortes | No existe | Nueva: un renglón por corte de cada tarjeta |
+| 4 | Al cerrar el periodo | Resumen del periodo | Flujo de caja | Agrega por pagar, comprometido y la regla de control |
+
+Las bolsas y las categorías también se crean una vez, pero viven dentro de hojas que se llenan cada periodo: las categorías son los renglones de *Presupuesto* y cada bolsa recibe sus entradas el 15. Por eso se quedan en el paso 1.
+
+#### El paso 0 con un archivo por mes
+
+Cada mes duplico el archivo y lo guardo en la carpeta de ese mes. Lo sigo haciendo así, y el paso 0 viaja con la copia:
+
+- **Se modifica en el archivo del periodo actual.** Si aparece un evento o una tarjeta nueva, lo cambio ahí y la siguiente copia ya lo trae. Nunca edito el paso 0 en el archivo de un mes anterior.
+- **Los meses anteriores quedan como historial.** Cada carpeta guarda la línea de tiempo y las cuentas como estaban ese mes.
+- **El estimado necesita lo real de antes.** Como cada mes es otro archivo, al copiar paso lo real del periodo que cierra a una columna de histórico en *Presupuesto*. Si no, el estimado se queda sin datos.
 
 ### Cómo se relacionan
 
@@ -214,7 +226,7 @@ El plan del aguinaldo, con su reparto en porcentajes, puede quedarse como una ta
 ```mermaid title="Qué hoja toco y cuándo"
 flowchart TD
   A[Día 15] --> B[Cierro el periodo:<br/>Resumen y Presupuesto]
-  B --> C[Copio el archivo<br/>para el nuevo periodo]
+  B --> C[Copio el archivo a la<br/>carpeta del nuevo mes]
   C --> D[Lleno Ingresos y el Presupuesto:<br/>estimado, deseado y original]
   D --> E[Diario: Transacciones<br/>o Compras a meses]
   E --> F[Cada semana: estados<br/>y regla de control]
@@ -228,11 +240,12 @@ flowchart TD
 | Cuándo | Hoja | Qué hago |
 | --- | --- | --- |
 | Día 15 | Resumen del periodo, Presupuesto | Cierro el periodo y anoto qué salió distinto |
-| Día 15 | Ingresos, Presupuesto, Bolsas | Copio el archivo, reviso el estimado, ajusto el deseado, lleno el original y las entradas de las bolsas |
+| Día 15 | Ingresos, Presupuesto, Bolsas | Copio el archivo a la carpeta del nuevo mes, paso lo real al histórico, reviso el estimado, ajusto el deseado, lleno el original y las entradas de las bolsas |
 | Diario | Transacciones o Compras a meses | Capturo con cuenta, categoría, planeado y bolsa |
 | Cada semana | Transacciones, Resumen del periodo | Actualizo estados y reviso la regla de control |
 | Día 18 | Cortes | Agrego el renglón del corte, cuadro y anoto el cashback |
 | Antes del 8 | Cortes | Pago y anoto la fecha |
+| Cuando algo cambia | Línea de tiempo, Cuentas | Agrego o modifico el evento o la cuenta, solo en el archivo del periodo actual |
 
 ### Para probarlo
 
