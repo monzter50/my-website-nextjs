@@ -13,16 +13,28 @@ Hoy todo vive en un Excel y la captura depende de cuándo me acuerdo. Antes de p
 
 ### Mapa de procesos
 
-Son cuatro procesos que se alimentan entre sí: el presupuesto mensual define el plan, la captura diaria lo va llenando, la revisión semanal corrige errores y el cierre de mes genera el siguiente presupuesto.
+Son cuatro procesos que se repiten cada periodo y se alimentan entre sí: el presupuesto mensual define el plan, la captura diaria lo va llenando, la revisión semanal corrige errores y el cierre de mes genera el siguiente presupuesto. Antes de ellos va la configuración, que se hace una vez y solo se modifica cuando algo cambia.
 
 ```mermaid title="Cómo se conectan los procesos"
 flowchart TD
+  K[Configurar<br/>una vez] -.->|línea de tiempo| P
+  K -.->|cuentas| C
   P[Crear presupuesto<br/>mensual] --> C[Capturar transacciones<br/>diario]
   C --> R[Revisión<br/>semanal]
   R -->|ajustes| C
   R --> M[Cierre de mes]
   M -->|aprendizajes| P
 ```
+
+### 0. Configurar (una vez)
+
+Hay cosas que no se arman cada mes: se crean una vez y después solo se modifican.
+
+- **La línea de tiempo:** los eventos del año, como cumpleaños, bonos y pagos anuales o bimestrales. Se modifica cuando aparece un evento.
+- **Las cuentas:** cada tarjeta con su fecha de corte y su fecha límite de pago. Se modifican cuando saco o cancelo una tarjeta.
+- **Las bolsas y las categorías:** cambian poco, y cuando cambian es al armar el presupuesto.
+
+Cada mes duplico el Excel y lo guardo en la carpeta de ese mes, así que estas hojas viajan con la copia. Las modifico solo en el archivo del periodo actual. Lo detallé en [Cómo se vería mi Excel](/es-MX/notes/como-se-veria-mi-excel#el-paso-0-con-un-archivo-por-mes).
 
 ### 1. Crear el presupuesto (mensual)
 
@@ -94,12 +106,14 @@ sequenceDiagram
 
 Antes de migrar necesito escribir cómo lo hago hoy, paso por paso, porque ahí están los detalles que la app tiene que resolver. Aquí no van montos, solo cómo está armado.
 
+Cada mes duplico el archivo y lo guardo en una carpeta de ese mes.
+
 #### Las hojas
 
 
 | Hoja               | Para qué la uso                                                                | Proceso              |
 | ------------------ | ------------------------------------------------------------------------------ | -------------------- |
-| Línea de tiempo    | Eventos del año: cumpleaños, bonos, pagos anuales y bimestrales                | Presupuesto          |
+| Línea de tiempo    | Eventos del año: cumpleaños, bonos, pagos anuales y bimestrales                | Configuración        |
 | Income             | Ingresos esperados del mes                                                     | Presupuesto          |
 | Expenses           | Presupuesto por categoría, esperado contra real, separado en fijos y variables | Presupuesto y cierre |
 | Budget track       | Cada transacción                                                               | Captura              |
